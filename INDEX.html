@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS Bahasa Inggris Kelas 3 — Semester Ganjil (2026/2027)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Nunito', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation & Export Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+              ASAS Bahasa Inggris Kelas 3 — Semester Ganjil (2026/2027)
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              Kurikulum Merdeka • 30 Soal
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">Unit 1: Hobbies • Unit 2: Meal Times • Unit 3: Days of the Week</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="btn-materi-modal" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition flex items-center gap-1.5" title="Ringkasan Materi 3 Unit">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="hidden sm:inline">Ringkasan Materi</span>
+        </button>
+
+        <button id="btn-copy-html" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5" title="Salin seluruh kode HTML ke clipboard">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span>Copy HTML</span>
+        </button>
+
+        <button id="btn-download-html" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5" title="Unduh file index.html mandiri">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="hidden sm:inline">Unduh index.html</span>
+          <span class="sm:hidden">Unduh</span>
+        </button>
+
+        <button id="btn-settings" type="button" class="p-2 rounded-xl text-slate-700 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 transition relative" title="Pengaturan Gemini API Key">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span id="api-status-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>
+        </button>
+
+        <button id="btn-reset-modal" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition flex items-center gap-1" title="Reset Progres">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span class="hidden md:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mode Switcher & Status Bar -->
+    <div class="bg-slate-50/90 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <!-- Mode Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300/60">
+          <button id="tab-practice" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-blue-700 shadow-sm">
+            Mode Latihan (30 Soal)
+          </button>
+          <button id="tab-exam" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            Mode Simulasi Ujian (60 Menit)
+          </button>
+        </div>
+
+        <!-- Dynamic Progress / Timer / Tutor AI Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Timer Pill (Only visible in Exam Mode) -->
+          <div id="exam-timer-box" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 font-mono font-bold text-xs sm:text-sm">
+            <svg class="w-4 h-4 text-amber-600 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="exam-timer-text">60:00</span>
+          </div>
+
+          <!-- Progress Counter -->
+          <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700">
+            <span>Terjawab: <strong id="progress-answered" class="text-blue-600">0</strong>/30</span>
+            <span id="practice-score-pill" class="border-l border-slate-200 pl-2">Skor: <strong id="progress-score" class="text-emerald-600">0</strong></span>
+          </div>
+
+          <!-- Tutor AI Trigger -->
+          <button id="btn-open-tutor" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-blue-600 text-white hover:from-indigo-700 hover:to-blue-700 shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+            <span>Tutor AI</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+    <!-- Exam Intro Banner (Shown when Exam Mode selected & not started yet) -->
+    <div id="exam-intro-screen" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center animate-fade-up">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4 border border-indigo-100">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Simulasi Ujian ASAS Bahasa Inggris Kelas 3</h2>
+      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Paket soal variasi baru yang dirancang sesuai 30 indikator Kisi-Kisi ASAS Ganjil 2026/2027. Selama ujian berlangsung, timer berjalan mundur dan kunci jawaban serta indikator soal disembunyikan hingga kamu menekan tombol <strong>Selesai &amp; Kumpulkan Ujian</strong>.
+      </p>
+      <div class="grid grid-cols-3 gap-3 mb-6 text-left">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs text-slate-500 font-semibold">Total Soal</div>
+          <div class="text-base font-extrabold text-slate-900">30 Soal</div>
+          <div class="text-[11px] text-slate-500">15 PG • 10 Isian • 5 Esai</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs text-slate-500 font-semibold">Waktu Pengerjaan</div>
+          <div class="text-base font-extrabold text-amber-600">60 Menit</div>
+          <div class="text-[11px] text-slate-500">Auto-submit saat habis</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs text-slate-500 font-semibold">Penilaian Esai</div>
+          <div class="text-base font-extrabold text-indigo-600">AI / Mandiri</div>
+          <div class="text-[11px] text-slate-500">Dievaluasi di hasil akhir</div>
+        </div>
+      </div>
+      <button id="btn-start-exam" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition">
+        Mulai Simulasi Ujian Sekarang
+      </button>
+    </div>
+
+    <!-- Exam Results Screen (Shown when Exam Mode is submitted) -->
+    <div id="exam-result-screen" class="hidden space-y-6 animate-fade-up"></div>
+
+    <!-- Active Quiz Grid (Sidebar Map + Question Card) -->
+    <div id="quiz-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left/Top Question Navigator Sidebar -->
+      <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 lg:sticky lg:top-32">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold text-slate-800">Navigasi Soal (30)</h2>
+          <span id="nav-unit-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Unit 1</span>
+        </div>
+
+        <!-- Section Filter Pills -->
+        <div class="space-y-3 max-h-[62vh] overflow-y-auto custom-scrollbar pr-1">
+          <!-- PG Section -->
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+              <span>I. Pilihan Ganda (1–15)</span>
+              <span id="count-pg" class="text-slate-700">0/15</span>
+            </div>
+            <div id="nav-grid-pg" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- Isian Section -->
+          <div class="pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+              <span>II. Isian Singkat (16–25)</span>
+              <span id="count-isian" class="text-slate-700">0/10</span>
+            </div>
+            <div id="nav-grid-isian" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- Esai Section -->
+          <div class="pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+              <span>III. Uraian / Esai (26–30)</span>
+              <span id="count-esai" class="text-slate-700">0/5</span>
+            </div>
+            <div id="nav-grid-esai" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span> Aktif</span>
+          <span id="legend-correct" class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Benar</span>
+          <span id="legend-wrong" class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Salah</span>
+          <span id="legend-answered" class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500 inline-block"></span> Dijawab</span>
+        </div>
+
+        <!-- Submit Exam Button (Only visible in Exam Mode) -->
+        <button id="btn-submit-exam" type="button" class="hidden mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+          Selesai &amp; Kumpulkan Ujian
+        </button>
+      </aside>
+
+      <!-- Main Question Card -->
+      <section class="lg:col-span-8 xl:col-span-9 space-y-4">
+        <div id="question-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 md:p-7 animate-fade-up">
+          <!-- Question Meta Header (NO Indicator shown here before answering!) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-blue-600 text-white font-extrabold text-xs sm:text-sm">
+                Soal No. 1
+              </span>
+              <span id="q-type-badge" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
+                Pilihan Ganda
+              </span>
+              <span id="q-unit-badge" class="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-semibold text-xs border border-indigo-100">
+                Unit 1: Hobbies &amp; Likes
+              </span>
+            </div>
+            <button id="btn-ask-tutor-inline" type="button" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl transition flex items-center gap-1">
+              <span>Tanya Tutor AI</span>
+            </button>
+          </div>
+
+          <!-- Rich Stimulus Container (SVG, Story, Lyrics, Dialogue, Chart) -->
+          <div id="q-stimulus-container" class="hidden mb-5"></div>
+
+          <!-- Question Text -->
+          <div id="q-prompt" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></div>
+
+          <!-- Answer Interaction Area (PG / Isian / Esai) -->
+          <div id="q-interaction-area" class="space-y-3"></div>
+
+          <!-- Feedback & Theory/Indicator Box (HIDDEN until user checks/answers in Practice Mode, completely HIDDEN in Exam Mode) -->
+          <div id="q-feedback-area" class="hidden mt-6 space-y-4"></div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="btn-prev-q" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <span id="q-bottom-counter" class="text-xs font-semibold text-slate-400">1 dari 30</span>
+
+            <button id="btn-next-q" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+              <span>Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL: Settings (Gemini API Key & Auto-Discovery Test) -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6 animate-fade-up">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">⚙️</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Pengaturan Gemini API Key</h3>
+        </div>
+        <button id="close-settings" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm">
+        <p class="text-slate-600 text-xs leading-relaxed">
+          Masukkan <strong>Google Gemini API Key</strong> pribadi untuk mengaktifkan penilaian semantik soal esai dan asisten <strong>Tutor AI</strong>. Aplikasi otomatis mendeteksi model <code class="bg-slate-100 px-1 rounded">flash</code> aktif yang tersedia pada API Key Anda agar bebas error 404.
+        </p>
+
+        <div>
+          <label for="input-api-key" class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key (AIza...)</label>
+          <div class="flex gap-2">
+            <input id="input-api-key" type="password" placeholder="Tempel API Key Gemini di sini..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs font-mono" />
+            <button id="toggle-api-visibility" type="button" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Lihat</button>
+          </div>
+        </div>
+
+        <div id="api-test-result" class="hidden p-3 rounded-xl text-xs border"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button id="btn-test-api" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 font-bold text-xs transition flex items-center gap-1.5">
+            <span>Tes Koneksi API Key</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-clear-api" type="button" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50">Hapus Key</button>
+            <button id="btn-save-api" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Reset Progress Confirmation (No browser confirm()) -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 animate-fade-up">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Reset Progres Belajar?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+        Pilih data yang ingin dihapus. Pengaturan Gemini API Key Anda tidak akan ikut terhapus.
+      </p>
+      <div class="space-y-2.5">
+        <button id="confirm-reset-current" type="button" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm transition text-left flex items-center justify-between">
+          <span>Reset Mode Aktif Saja</span>
+          <span class="text-xs font-normal">Hapus jawaban mode ini</span>
+        </button>
+        <button id="confirm-reset-all" type="button" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition text-left flex items-center justify-between">
+          <span>Reset Semua Progres (Latihan &amp; Ujian)</span>
+          <span class="text-xs font-normal text-rose-100">Mulai dari awal</span>
+        </button>
+        <button id="cancel-reset" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+          Batal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Ringkasan Materi 3 Unit + Chart Distribusi Kisi-Kisi -->
+  <div id="modal-materi" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-3xl w-full max-h-[88vh] flex flex-col animate-fade-up">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 class="text-lg font-extrabold text-slate-900">Ringkasan Materi &amp; Pemetaan Kisi-Kisi ASAS</h3>
+        <button id="close-materi" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto custom-scrollbar space-y-5 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+            <h4 class="font-extrabold text-blue-900 mb-1.5">Unit 1: Hobbies &amp; Likes</h4>
+            <ul class="space-y-1 text-slate-700 text-xs list-disc pl-4">
+              <li><strong>Kosakata:</strong> <em>reading, swimming, painting, cycling, singing, dancing, playing football, cooking, drawing</em>.</li>
+              <li><strong>Kepemilikan:</strong> <em>Her</em> (perempuan) &amp; <em>His</em> (laki-laki).</li>
+              <li><strong>Have / Has:</strong> <em>I/You/They/We + have</em>; <em>He/She/It + has</em>.</li>
+              <li><strong>Kata Tanya:</strong> <em>What</em> (Apa) &amp; <em>Where</em> (Di mana).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <h4 class="font-extrabold text-emerald-900 mb-1.5">Unit 2: Meal Times &amp; Food</h4>
+            <ul class="space-y-1 text-slate-700 text-xs list-disc pl-4">
+              <li><strong>Breakfast:</strong> Sarapan pagi (06.00 – 07.00).</li>
+              <li><strong>Lunch:</strong> Makan siang (12.00 – 13.00).</li>
+              <li><strong>Dinner:</strong> Makan malam (18.00 – 19.00).</li>
+              <li><strong>Do / Does:</strong> <em>Do you...?</em> / <em>Does she/he...?</em></li>
+              <li><strong>Food &amp; Drink:</strong> <em>fried rice, bread, noodles, milk, tea, orange juice, water</em>.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100">
+            <h4 class="font-extrabold text-amber-900 mb-1.5">Unit 3: Days of the Week</h4>
+            <ul class="space-y-1 text-slate-700 text-xs list-disc pl-4">
+              <li><strong>7 Hari:</strong> <em>Sunday</em> (Minggu), <em>Monday</em> (Senin), <em>Tuesday</em> (Selasa), <em>Wednesday</em> (Rabu), <em>Thursday</em> (Kamis), <em>Friday</em> (Jumat), <em>Saturday</em> (Sabtu).</li>
+              <li><strong>Relasi Hari:</strong> <em>Yesterday</em> (kemarin), <em>Today</em> (hari ini), <em>Tomorrow</em> (besok), <em>The day after tomorrow</em> (lusa).</li>
+              <li><strong>Upacara Sekolah:</strong> Dilaksanakan setiap hari <em>Monday</em> (Senin).</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Chart.js Kisi-Kisi Visualization -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-2">Sebaran Indikator Soal per Unit (Total 30 Soal)</h4>
+          <div class="h-44 w-full">
+            <canvas id="kisiChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER: Tutor AI Contextual Assistant -->
+  <div id="drawer-tutor" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/40 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col border-l border-slate-200 animate-fade-up">
+      <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base flex items-center gap-1.5">✨ Tutor AI Bahasa Inggris</h3>
+          <p id="tutor-context-label" class="text-[11px] text-indigo-100">Membaca konteks Soal No. 1</p>
+        </div>
+        <button id="close-tutor" type="button" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white">✕</button>
+      </div>
+
+      <!-- Quick Prompts -->
+      <div class="p-3 bg-indigo-50/60 border-b border-indigo-100 flex flex-wrap gap-1.5">
+        <button type="button" class="tutor-quick-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition" data-prompt="Jelaskan materi soal ini dengan analogi sederhana untuk anak kelas 3 SD.">
+          💡 Jelaskan dengan analogi sederhana
+        </button>
+        <button type="button" class="tutor-quick-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition" data-prompt="Kenapa jawaban saya kurang tepat? Bantu koreksi tanpa langsung membocorkan kalau belum saya jawab.">
+          🔍 Kenapa jawaban saya kurang tepat?
+        </button>
+        <button type="button" class="tutor-quick-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition" data-prompt="Beri 2 contoh kalimat lain yang mirip dengan pola soal ini beserta artinya.">
+          📝 Beri contoh kalimat lain
+        </button>
+        <button type="button" class="tutor-quick-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition" data-prompt="Apa tips mudah mengingat kosakata Bahasa Inggris pada soal ini?">
+          🧠 Tips mengingat kosakata ini
+        </button>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="tutor-messages" class="flex-1 p-4 overflow-y-auto custom-scrollbar space-y-3 text-xs sm:text-sm bg-slate-50">
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 text-slate-700 shadow-2xs">
+          Halo! Saya <strong>Tutor AI</strong>. Saya otomatis mengetahui soal yang sedang kamu buka. Pilih salah satu tombol pertanyaan cepat di atas atau ketik pertanyaanmu di bawah!
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <form id="tutor-form" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+        <input id="tutor-input" type="text" placeholder="Tanya tentang soal ini..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs sm:text-sm" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition">
+          Kirim
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    /*************************************************************************
+     * 1. RICH SVG STIMULUS GENERATORS (100% Self-Contained Offline-Ready)
+     *************************************************************************/
+    const SVG_ASSETS = {
+      hobbySwimming: `
+        <div class="flex flex-col items-center bg-sky-50/80 border border-sky-200 rounded-2xl p-4">
+          <svg viewBox="0 0 280 130" class="w-full max-w-xs h-auto">
+            <rect width="280" height="130" rx="14" fill="#e0f2fe"/>
+            <circle cx="235" cy="30" r="16" fill="#fde047"/>
+            <path d="M0 78 Q 35 68, 70 78 T 140 78 T 210 78 T 280 78 L 280 130 L 0 130 Z" fill="#38bdf8"/>
+            <path d="M0 95 Q 35 85, 70 95 T 140 95 T 210 95 T 280 95 L 280 130 L 0 130 Z" fill="#0284c7" opacity="0.75"/>
+            <!-- Swimmer -->
+            <circle cx="135" cy="64" r="14" fill="#fed7aa"/>
+            <path d="M123 60 Q 135 46, 147 60" fill="#1e293b"/>
+            <rect x="125" y="61" width="9" height="5" rx="2" fill="#0f172a"/>
+            <rect x="137" y="61" width="9" height="5" rx="2" fill="#0f172a"/>
+            <path d="M100 72 Q 118 52, 130 68" stroke="#fed7aa" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M148 72 Q 168 62, 185 75" stroke="#fed7aa" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <text x="140" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Swimming Pool Activity</text>
+          </svg>
+        </div>`,
+      hobbyPainting: `
+        <div class="flex flex-col items-center bg-amber-50/80 border border-amber-200 rounded-2xl p-4">
+          <svg viewBox="0 0 280 135" class="w-full max-w-xs h-auto">
+            <rect width="280" height="135" rx="14" fill="#fef3c7"/>
+            <!-- Easel -->
+            <line x1="115" y1="25" x2="95" y2="122" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+            <line x1="165" y1="25" x2="185" y2="122" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+            <rect x="102" y="30" width="76" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- Painting inside canvas -->
+            <circle cx="122" cy="48" r="7" fill="#facc15"/>
+            <polygon points="110,85 135,55 158,85" fill="#22c55e"/>
+            <polygon points="135,85 155,62 172,85" fill="#16a34a"/>
+            <!-- Palette -->
+            <ellipse cx="215" cy="82" rx="24" ry="16" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <circle cx="206" cy="78" r="3.5" fill="#ef4444"/>
+            <circle cx="216" cy="74" r="3.5" fill="#3b82f6"/>
+            <circle cx="225" cy="80" r="3.5" fill="#22c55e"/>
+            <text x="140" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">Art &amp; Canvas Studio</text>
+          </svg>
+        </div>`,
+      hobbyCycling: `
+        <div class="flex flex-col items-center bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+          <svg viewBox="0 0 280 130" class="w-full max-w-xs h-auto">
+            <rect width="280" height="130" rx="14" fill="#dcfce7"/>
+            <rect x="0" y="102" width="280" height="28" rx="4" fill="#86efac"/>
+            <!-- Bicycle -->
+            <circle cx="95" cy="86" r="20" fill="none" stroke="#1e293b" stroke-width="4"/>
+            <circle cx="185" cy="86" r="20" fill="none" stroke="#1e293b" stroke-width="4"/>
+            <polyline points="95,86 130,86 155,60 118,60 95,86" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="155" y1="60" x2="185" y2="86" stroke="#2563eb" stroke-width="4"/>
+            <line x1="150" y1="48" x2="165" y2="48" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="112" y1="50" x2="125" y2="50" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <text x="140" y="121" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Riding a Bicycle in the Park</text>
+          </svg>
+        </div>`,
+      clockBreakfast: `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 bg-amber-50/80 border border-amber-200 rounded-2xl p-4">
+          <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0">
+            <circle cx="60" cy="60" r="52" fill="#ffffff" stroke="#f59e0b" stroke-width="5"/>
+            <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">12</text>
+            <text x="98" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">3</text>
+            <text x="60" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">6</text>
+            <text x="22" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">9</text>
+            <!-- 06:30 -->
+            <line x1="60" y1="60" x2="60" y2="86" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="60" y1="60" x2="60" y2="95" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="4" fill="#f59e0b"/>
+          </svg>
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-200/80 text-amber-900 font-mono font-extrabold text-sm mb-1">06:30 A.M. (Morning)</span>
+            <p class="text-xs text-slate-700 font-medium">Matahari terbit di pagi hari sebelum berangkat ke sekolah. Di meja tersedia <em>bread</em> (roti) dan <em>milk</em> (susu).</p>
+          </div>
+        </div>`,
+      clockLunch: `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 bg-orange-50/80 border border-orange-200 rounded-2xl p-4">
+          <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0">
+            <circle cx="60" cy="60" r="52" fill="#ffffff" stroke="#ea580c" stroke-width="5"/>
+            <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">12</text>
+            <text x="98" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">3</text>
+            <text x="60" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">6</text>
+            <text x="22" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">9</text>
+            <!-- 12:30 -->
+            <line x1="60" y1="60" x2="63" y2="34" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="60" y1="60" x2="60" y2="95" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="4" fill="#ea580c"/>
+          </svg>
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-orange-200/80 text-orange-900 font-mono font-extrabold text-sm mb-1">12:30 P.M. (Afternoon)</span>
+            <p class="text-xs text-slate-700 font-medium">Waktu pulang sekolah di siang hari. Keluarga makan <em>fried rice</em> dan minum <em>orange juice</em>.</p>
+          </div>
+        </div>`,
+      clockDinner: `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4">
+          <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0">
+            <circle cx="60" cy="60" r="52" fill="#ffffff" stroke="#4f46e5" stroke-width="5"/>
+            <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">12</text>
+            <text x="98" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">3</text>
+            <text x="60" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">6</text>
+            <text x="22" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">9</text>
+            <!-- 07:00 PM -->
+            <line x1="60" y1="60" x2="45" y2="82" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="60" y1="60" x2="60" y2="25" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="4" fill="#4f46e5"/>
+          </svg>
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-200/80 text-indigo-900 font-mono font-extrabold text-sm mb-1">07:00 P.M. (Evening / Night)</span>
+            <p class="text-xs text-slate-700 font-medium">Malam hari bersama keluarga di ruang makan menyantap <em>noodles</em> dan <em>water</em>.</p>
+          </div>
+        </div>`,
+      flagCeremony: `
+        <div class="flex flex-col items-center bg-rose-50/70 border border-rose-200 rounded-2xl p-4">
+          <svg viewBox="0 0 280 130" class="w-full max-w-xs h-auto">
+            <rect width="280" height="130" rx="14" fill="#fff1f2"/>
+            <rect x="0" y="102" width="280" height="28" fill="#cbd5e1"/>
+            <!-- Flagpole -->
+            <line x1="85" y1="18" x2="85" y2="105" stroke="#475569" stroke-width="4"/>
+            <circle cx="85" cy="16" r="4" fill="#f59e0b"/>
+            <!-- Merah Putih Flag -->
+            <rect x="87" y="22" width="58" height="18" fill="#ef4444"/>
+            <rect x="87" y="40" width="58" height="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <!-- Students saluting -->
+            <circle cx="175" cy="66" r="9" fill="#fed7aa"/>
+            <rect x="167" y="76" width="16" height="26" rx="4" fill="#ffffff"/>
+            <circle cx="205" cy="66" r="9" fill="#fed7aa"/>
+            <rect x="197" y="76" width="16" height="26" rx="4" fill="#ffffff"/>
+            <text x="140" y="121" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">School Flag Ceremony (Upacara Bendera)</text>
+          </svg>
+        </div>`,
+      calendarWeek: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2 text-center">Kalender Hari dalam Seminggu (Days of the Week)</div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] sm:text-xs font-bold">
+            <div class="p-2 rounded-lg bg-rose-100 text-rose-800 border border-rose-200">Sun<br><span class="font-normal text-[10px]">Minggu</span></div>
+            <div class="p-2 rounded-lg bg-blue-100 text-blue-800 border border-blue-200">Mon<br><span class="font-normal text-[10px]">Senin</span></div>
+            <div class="p-2 rounded-lg bg-white text-slate-700 border border-slate-200">Tue<br><span class="font-normal text-[10px]">Selasa</span></div>
+            <div class="p-2 rounded-lg bg-white text-slate-700 border border-slate-200">Wed<br><span class="font-normal text-[10px]">Rabu</span></div>
+            <div class="p-2 rounded-lg bg-white text-slate-700 border border-slate-200">Thu<br><span class="font-normal text-[10px]">Kamis</span></div>
+            <div class="p-2 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">Fri<br><span class="font-normal text-[10px]">Jumat</span></div>
+            <div class="p-2 rounded-lg bg-amber-100 text-amber-800 border border-amber-200">Sat<br><span class="font-normal text-[10px]">Sabtu</span></div>
+          </div>
+        </div>`
+    };
+
+    /*************************************************************************
+     * 2. QUESTION BANK DATA (SET 1: MODE LATIHAN & SET 2: SIMULASI UJIAN)
+     * Mapped 100% to 30 indicators in KISI-KISI ASAS BING KLS 3 ABC GANJIL
+     *************************************************************************/
+    const PRACTICE_QUESTIONS = [
+      // --- PILIHAN GANDA (1 - 15) ---
+      {
+        id: 1, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '1. Murid dapat menunjukkan nama kesukaan atau hobi.',
+        theory: 'Kosakata hobi dasar dalam Bahasa Inggris: <strong>swimming</strong> (berenang), <strong>reading</strong> (membaca), <strong>singing</strong> (menyanyi), dan <strong>cooking</strong> (memasak). Pola kalimat: <em>"My hobby is ..."</em>',
+        stimulus: SVG_ASSETS.hobbySwimming,
+        prompt: 'Look at the picture! Raka is in the swimming pool. What is Raka\'s hobby?',
+        options: ['A. His hobby is reading', 'B. His hobby is swimming', 'C. His hobby is cooking', 'D. His hobby is cycling'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>reading</em> artinya membaca buku, tidak sesuai dengan gambar kolam renang.',
+          'Benar — <em>swimming</em> artinya berenang, sesuai dengan ilustrasi anak berenang di kolam.',
+          'Salah — <em>cooking</em> artinya memasak di dapur.',
+          'Salah — <em>cycling</em> artinya bersepeda.'
+        ]
+      },
+      {
+        id: 2, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '2. Murid dapat menunjukkan nama hobi dengan melengkapi suku kata yang kurang pada kalimat.',
+        theory: 'Ejaan yang tepat untuk hobi bersepeda adalah <strong>c - y - c - l - i - n - g</strong> (<em>cycling</em>), sedangkan membaca adalah <strong>r - e - a - d - i - n - g</strong> (<em>reading</em>).',
+        stimulus: SVG_ASSETS.hobbyCycling,
+        prompt: 'Complete the missing letters of the hobby word in the sentence:<br/>"I like <strong>c _ c l _ n g</strong> in the park every Sunday morning."',
+        options: ['A. y and i (cycling)', 'B. a and e (cac leng)', 'C. o and u (cocl ung)', 'D. i and a (cic lang)'],
+        answer: 0,
+        optionExplanations: [
+          'Benar — Huruf yang hilang adalah <strong>y</strong> dan <strong>i</strong> sehingga membentuk kata <em>cycling</em> (bersepeda).',
+          'Salah — <em>cacleng</em> bukan kosakata Bahasa Inggris yang benar.',
+          'Salah — <em>coclung</em> bukan kosakata Bahasa Inggris yang benar.',
+          'Salah — <em>ciclang</em> bukan kosakata Bahasa Inggris yang benar.'
+        ]
+      },
+      {
+        id: 3, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '3. Murid dapat mengidentifikasi kata kerja kepemilikan (her/his).',
+        theory: '<strong>Possessive Adjectives</strong>: Gunakan <strong>His</strong> untuk kepemilikan anak laki-laki (<em>he / Budi / Raka</em>) dan <strong>Her</strong> untuk kepemilikan anak perempuan (<em>she / Siti / Ayu</em>).',
+        stimulus: '',
+        prompt: 'Siti is a diligent girl. She loves books. _____ hobby is reading storybooks.',
+        options: ['A. His', 'B. Her', 'C. They', 'D. You'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>His</em> digunakan untuk kepemilikan laki-laki, sedangkan Siti adalah perempuan.',
+          'Benar — <em>Her</em> adalah kata ganti kepemilikan untuk perempuan (Siti).',
+          'Salah — <em>They</em> adalah kata ganti subjek jamak (mereka), bukan kepemilikan.',
+          'Salah — <em>You</em> adalah kata ganti subjek (kamu), bukan kepemilikan.'
+        ]
+      },
+      {
+        id: 4, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '4. Murid dapat menunjukkan arti dari kalimat dalam Bahasa Sunda pada isi teks lagu.',
+        theory: 'Lagu anak bilingual menghubungkan rasa senang melakukan hobi dengan ungkapan lokal Bahasa Sunda: <strong>"Bungah haté"</strong> berarti <em>hati gembira / senang</em> (<em>happy heart</em>).',
+        stimulus: `
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm">
+            <div class="font-extrabold text-amber-900 mb-1.5 flex items-center gap-1.5">🎵 Teks Lagu Anak: "Singing Together (Bungah Haté)"</div>
+            <div class="italic text-slate-700 space-y-1 leading-relaxed pl-3 border-l-2 border-amber-400">
+              <p>If you like singing, clap your hands! (Clap, clap!)</p>
+              <p>If you like dancing, stomp your feet! (Stomp, stomp!)</p>
+              <p>We sing and play together with friends,</p>
+              <p><strong>"Abdi bungah haté"</strong> when we do our hobby!</p>
+            </div>
+          </div>`,
+        prompt: 'Perhatikan kutipan lirik lagu di atas! Apa arti dari kalimat Bahasa Sunda <strong>"Abdi bungah haté"</strong> dalam lagu tersebut?',
+        options: ['A. Saya merasa mengantuk', 'B. Saya merasa lapar sekali', 'C. Saya senang / gembira hati', 'D. Saya sedang bersedih'],
+        answer: 2,
+        optionExplanations: [
+          'Salah — Mengantuk dalam Bahasa Sunda adalah <em>tunduh</em>.',
+          'Salah — Lapar dalam Bahasa Sunda adalah <em>lapar</em>.',
+          'Benar — <em>Abdi</em> artinya saya, dan <em>bungah haté</em> artinya senang/gembira hati (<em>happy</em>).',
+          'Salah — Bersedih dalam Bahasa Sunda adalah <em>sedih</em>.'
+        ]
+      },
+      {
+        id: 5, type: 'pg', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '5. Murid dapat mengidentifikasi bentuk Simple Present Tense pada waktu kejadian (do/does).',
+        theory: 'Dalam kalimat tanya <strong>Simple Present Tense</strong>, gunakan <strong>Do</strong> untuk subjek <em>I, You, They, We</em> dan gunakan <strong>Does</strong> untuk subjek tunggal orang ketiga <em>He, She, It</em>.',
+        stimulus: '',
+        prompt: '_____ Rani have breakfast at 06.30 in the morning?',
+        options: ['A. Do', 'B. Does', 'C. Are', 'D. Is'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Do</em> dipakai untuk subjek <em>I, you, they, we</em>.',
+          'Benar — Subjek kalimat adalah <em>Rani</em> (satu orang perempuan = <em>She</em>), sehingga kata bantu tanyanya adalah <strong>Does</strong>.',
+          'Salah — <em>Are</em> digunakan untuk kata sifat/benda jamak, bukan kata kerja dasar <em>have</em>.',
+          'Salah — <em>Is</em> tidak dipasangkan dengan kata kerja dasar <em>have</em>.'
+        ]
+      },
+      {
+        id: 6, type: 'pg', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '6. Murid dapat mengidentifikasi waktu makan pada jam yang ditentukan (breakfast, lunch, dinner).',
+        theory: 'Pembagian waktu makan: <strong>Breakfast</strong> (sarapan pagi pukul 06.00–07.00), <strong>Lunch</strong> (makan siang pukul 12.00–13.00), dan <strong>Dinner</strong> (makan malam pukul 18.00–20.00).',
+        stimulus: SVG_ASSETS.clockLunch,
+        prompt: 'Look at the clock! It is <strong>12:30 p.m.</strong> in the afternoon. Dimas and his family have _____ together.',
+        options: ['A. breakfast', 'B. lunch', 'C. dinner', 'D. supper'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Breakfast</em> adalah sarapan di pagi hari (sekitar pukul 06.00–07.00).',
+          'Benar — Pukul 12.30 siang adalah waktu untuk makan siang (<strong>lunch</strong>).',
+          'Salah — <em>Dinner</em> adalah makan malam (sekitar pukul 18.00–20.00).',
+          'Salah — <em>Supper</em> adalah makan larut malam.'
+        ]
+      },
+      {
+        id: 7, type: 'pg', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '7. Murid dapat mengidentifikasi waktu jam makan dengan benar.',
+        theory: 'Hubungkan kegiatan makan dengan jam yang logis: sarapan pagi (<em>06.30 a.m.</em>), makan siang (<em>12.30 p.m.</em>), dan makan malam (<em>07.00 p.m.</em>).',
+        stimulus: SVG_ASSETS.clockBreakfast,
+        prompt: 'Alya eats bread and drinks a glass of milk for her <strong>breakfast</strong>. What time does she usually have breakfast?',
+        options: ['A. At 06.30 in the morning', 'B. At 12.30 in the afternoon', 'C. At 07.00 in the evening', 'D. At 10.00 at night'],
+        answer: 0,
+        optionExplanations: [
+          'Benar — <em>Breakfast</em> (sarapan) dilakukan pada pagi hari sekitar pukul 06.30.',
+          'Salah — Pukul 12.30 siang adalah waktu <em>lunch</em> (makan siang).',
+          'Salah — Pukul 07.00 malam adalah waktu <em>dinner</em> (makan malam).',
+          'Salah — Pukul 10.00 malam sudah waktunya tidur.'
+        ]
+      },
+      {
+        id: 8, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '8. Murid dapat menunjukkan kata kerja kepemilikan/memiliki (have/has).',
+        theory: 'Aturan penggunaan <strong>have / has</strong> (memiliki): Subjek <em>I, You, They, We</em> menggunakan <strong>have</strong>, sedangkan subjek tunggal <em>He, She, It</em> (seperti <em>Bima</em>) menggunakan <strong>has</strong>.',
+        stimulus: '',
+        prompt: 'Bima likes playing football. He _____ a new black and white ball.',
+        options: ['A. have', 'B. has', 'C. having', 'D. are'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Have</em> digunakan untuk subjek <em>I, you, they, we</em>.',
+          'Benar — Subjeknya adalah <em>He</em> (Bima), sehingga kata kerja memiliki yang benar adalah <strong>has</strong>.',
+          'Salah — <em>Having</em> tidak bisa berdiri sendiri tanpa <em>to be</em>.',
+          'Salah — <em>Are</em> berarti adalah/berada, bukan memiliki.'
+        ]
+      },
+      {
+        id: 9, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '9. Murid dapat mengidentifikasi dua hari setelah hari ini (lusa).',
+        theory: 'Urutan hari: <em>Monday → Tuesday → Wednesday → Thursday → Friday → Saturday → Sunday</em>. Dua hari setelah hari ini disebut <strong>the day after tomorrow</strong> (lusa).',
+        stimulus: SVG_ASSETS.calendarWeek,
+        prompt: 'Today is <strong>Monday</strong>. What day is two days after today (<em>the day after tomorrow</em>)?',
+        options: ['A. Tuesday', 'B. Wednesday', 'C. Thursday', 'D. Sunday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Tuesday</em> (Selasa) adalah 1 hari setelah Senin (besok).',
+          'Benar — 2 hari setelah Senin (<em>Monday</em>) adalah Rabu (<strong>Wednesday</strong>).',
+          'Salah — <em>Thursday</em> (Kamis) adalah 3 hari setelah Senin.',
+          'Salah — <em>Sunday</em> (Minggu) adalah 1 hari sebelum Senin (kemarin).'
+        ]
+      },
+      {
+        id: 10, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '10. Murid dapat mengidentifikasi bentuk pertanyaan (where/what) dengan melengkapi kata awalan pada kalimat pertanyaan.',
+        theory: 'Gunakan <strong>What</strong> (Apa) untuk menanyakan benda/hobi/makanan, dan gunakan <strong>Where</strong> (Di mana) untuk menanyakan tempat.',
+        stimulus: '',
+        prompt: '"_____ is your favorite hobby?"<br/>"My favorite hobby is painting."',
+        options: ['A. Where', 'B. What', 'C. Who', 'D. When'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Where</em> artinya di mana (menanyakan tempat).',
+          'Benar — <em>What</em> artinya apa, digunakan untuk menanyakan nama hobi kesukaan.',
+          'Salah — <em>Who</em> artinya siapa (menanyakan orang).',
+          'Salah — <em>When</em> artinya kapan (menanyakan waktu).'
+        ]
+      },
+      {
+        id: 11, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '11. Murid dapat menerjemahkan 7 nama hari dalam Bahasa Inggris.',
+        theory: 'Terjemahan hari ke Bahasa Inggris: Minggu (<em>Sunday</em>), Senin (<em>Monday</em>), Selasa (<em>Tuesday</em>), Rabu (<em>Wednesday</em>), Kamis (<em>Thursday</em>), Jumat (<em>Friday</em>), Sabtu (<em>Saturday</em>).',
+        stimulus: '',
+        prompt: 'Hari <strong>"Kamis"</strong> dalam Bahasa Inggris adalah ....',
+        options: ['A. Tuesday', 'B. Thursday', 'C. Wednesday', 'D. Friday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Tuesday</em> artinya hari Selasa.',
+          'Benar — <strong>Thursday</strong> artinya hari Kamis.',
+          'Salah — <em>Wednesday</em> artinya hari Rabu.',
+          'Salah — <em>Friday</em> artinya hari Jumat.'
+        ]
+      },
+      {
+        id: 12, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '12. Murid dapat menerjemahkan 7 nama hari dalam Bahasa Indonesia.',
+        theory: 'Perhatikan kemiripan bunyi: <strong>Tuesday</strong> = Selasa, sedangkan <strong>Thursday</strong> = Kamis. <strong>Wednesday</strong> = Rabu.',
+        stimulus: '',
+        prompt: 'What is the Indonesian meaning of <strong>"Wednesday"</strong>?',
+        options: ['A. Selasa', 'B. Rabu', 'C. Kamis', 'D. Sabtu'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — Selasa dalam Bahasa Inggris adalah <em>Tuesday</em>.',
+          'Benar — <strong>Wednesday</strong> artinya hari Rabu.',
+          'Salah — Kamis dalam Bahasa Inggris adalah <em>Thursday</em>.',
+          'Salah — Sabtu dalam Bahasa Inggris adalah <em>Saturday</em>.'
+        ]
+      },
+      {
+        id: 13, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '13. Murid dapat mengidentifikasi nama hari untuk pelaksanaan kegiatan upacara yang diadakan di sekolah.',
+        theory: 'Di sekolah dasar Indonesia, upacara bendera rutin (<em>flag ceremony</em>) dilaksanakan setiap hari Senin (<strong>Monday</strong>).',
+        stimulus: SVG_ASSETS.flagCeremony,
+        prompt: 'Look at the picture! The students have a flag ceremony at school every _____.',
+        options: ['A. Sunday', 'B. Monday', 'C. Friday', 'D. Saturday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Sunday</em> (Minggu) adalah hari libur sekolah.',
+          'Benar — Upacara bendera di sekolah dilaksanakan setiap hari Senin (<strong>Monday</strong>).',
+          'Salah — <em>Friday</em> adalah hari Jumat.',
+          'Salah — <em>Saturday</em> adalah hari Sabtu.'
+        ]
+      },
+      {
+        id: 14, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '14. Murid dapat menyebutkan nama hari (berikutnya/esok) hari setelah hari ini pada kalimat percakapan.',
+        theory: '<strong>Tomorrow</strong> artinya besok (hari setelah hari ini). Jika hari ini <em>Friday</em> (Jumat), maka besok adalah <em>Saturday</em> (Sabtu).',
+        stimulus: `
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
+            <div class="font-extrabold text-blue-900 mb-1">💬 Dialog Lengkap: Rina &amp; Edo</div>
+            <p><strong>Rina:</strong> "Hello, Edo! What day is today?"</p>
+            <p><strong>Edo:</strong> "Hi, Rina! Today is <strong>Friday</strong>. We have sports class today."</p>
+            <p><strong>Rina:</strong> "Oh, great! What day is <strong>tomorrow</strong>?"</p>
+            <p><strong>Edo:</strong> "Tomorrow is _____. We can play together!"</p>
+          </div>`,
+        prompt: 'Based on the dialogue above, what word completes Edo\'s last sentence?',
+        options: ['A. Thursday', 'B. Saturday', 'C. Sunday', 'D. Wednesday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Thursday</em> (Kamis) adalah hari sebelum Jumat (<em>yesterday</em>).',
+          'Benar — Hari setelah Jumat (<em>Friday</em>) adalah Sabtu (<strong>Saturday</strong>).',
+          'Salah — <em>Sunday</em> (Minggu) adalah dua hari setelah Jumat.',
+          'Salah — <em>Wednesday</em> adalah hari Rabu.'
+        ]
+      },
+      {
+        id: 15, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '15. Murid dapat mengidentifikasi nama hari (sebelum/kemarin) hari ini.',
+        theory: '<strong>Yesterday</strong> artinya kemarin (1 hari sebelum hari ini). Jika hari ini <em>Sunday</em> (Minggu), maka kemarin adalah <em>Saturday</em> (Sabtu).',
+        stimulus: '',
+        prompt: 'Today is <strong>Sunday</strong>. Yesterday was _____.',
+        options: ['A. Monday', 'B. Saturday', 'C. Friday', 'D. Tuesday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Monday</em> (Senin) adalah hari esok setelah Minggu.',
+          'Benar — Satu hari sebelum Minggu (<em>Sunday</em>) adalah Sabtu (<strong>Saturday</strong>).',
+          'Salah — <em>Friday</em> adalah hari Jumat.',
+          'Salah — <em>Tuesday</em> adalah hari Selasa.'
+        ]
+      },
+
+      // --- ISIAN SINGKAT (16 - 25, sesuai indikator 21 - 30 di kisi-kisi) ---
+      {
+        id: 16, type: 'isian', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '21. Murid dapat mengidentifikasi nama hobi serta menuliskannya dengan ejaan yang benar.',
+        theory: 'Perhatikan ejaan ganda huruf <strong>m</strong> pada kata <strong>swimming</strong> (s-w-i-m-m-i-n-g) dan akhiran <strong>-ing</strong> pada kata kerja hobi.',
+        stimulus: '',
+        prompt: 'Tuliskan bahasa Inggris dari hobi <strong>"membaca"</strong> dengan ejaan yang benar: <em>My hobby is _______ a book.</em>',
+        acceptedAnswers: ['reading'],
+        sampleAnswer: 'reading',
+        explanation: 'Hobi membaca dalam Bahasa Inggris ditulis <strong>reading</strong> (r-e-a-d-i-n-g).'
+      },
+      {
+        id: 17, type: 'isian', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '22. Murid dapat menyebutkan kesukaan atau hobi.',
+        theory: 'Kata kerja <strong>like / likes</strong> diikuti bentuk <em>-ing</em> untuk menyatakan kesukaan/hobi, seperti <em>singing</em> (menyanyi) atau <em>dancing</em> (menari).',
+        stimulus: '',
+        prompt: 'Lani has a beautiful voice. She loves music. Her hobby is _______ (menyanyi).',
+        acceptedAnswers: ['singing'],
+        sampleAnswer: 'singing',
+        explanation: 'Menyanyi dalam Bahasa Inggris adalah <strong>singing</strong>.'
+      },
+      {
+        id: 18, type: 'isian', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '23. Murid dapat mengidentifikasi melalui gambar yang tersedia dengan menuliskan nama kesukaannya.',
+        theory: 'Kegiatan melukis di atas kanvas menggunakan kuas dan palet cat disebut <strong>painting</strong> (atau <em>drawing</em> jika menggambar).',
+        stimulus: SVG_ASSETS.hobbyPainting,
+        prompt: 'Perhatikan gambar kanvas lukis dan palet cat di atas! Tuliskan nama hobi tersebut dalam Bahasa Inggris: <em>Her hobby is _______.</em>',
+        acceptedAnswers: ['painting', 'drawing'],
+        sampleAnswer: 'painting',
+        explanation: 'Gambar menunjukkan peralatan melukis di atas kanvas, sehingga nama hobinya adalah <strong>painting</strong>.'
+      },
+      {
+        id: 19, type: 'isian', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '24. Murid dapat menyusun huruf acak menjadi kata yang padu dengan unsur nama hobi.',
+        theory: 'Susun huruf acak dengan mengenali akhiran <strong>-i-n-g</strong> terlebih dahulu: <code>C - O - O - K - I - N - G</code> → <strong>cooking</strong> (memasak).',
+        stimulus: '',
+        prompt: 'Susunlah huruf acak berikut menjadi nama hobi yang benar:<br/><strong>O - K - C - O - I - G - N</strong> = _______',
+        acceptedAnswers: ['cooking'],
+        sampleAnswer: 'cooking',
+        explanation: 'Huruf acak <code>O-K-C-O-I-G-N</code> jika disusun menjadi <strong>cooking</strong> (memasak).'
+      },
+      {
+        id: 20, type: 'isian', unit: 'Unit 3: Days of the Week',
+        indicator: '25. Murid dapat mengidentifikasi nama hari (berikutnya/esok) hari setelah hari ini.',
+        theory: 'Setelah hari Selasa (<em>Tuesday</em>) adalah hari Rabu (<strong>Wednesday</strong>). Perhatikan huruf <strong>d</strong> yang tidak dibaca pada <em>Wed-nes-day</em>.',
+        stimulus: '',
+        prompt: 'Today is <strong>Tuesday</strong>. Tomorrow is _______.',
+        acceptedAnswers: ['wednesday'],
+        sampleAnswer: 'Wednesday',
+        explanation: 'Hari setelah Selasa (<em>Tuesday</em>) adalah Rabu (<strong>Wednesday</strong>).'
+      },
+      {
+        id: 21, type: 'isian', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '26. Murid dapat mengidentifikasi waktu makan (breakfast, lunch, dinner).',
+        theory: 'Makan malam pada pukul 19.00 (07.00 p.m.) disebut <strong>dinner</strong>.',
+        stimulus: SVG_ASSETS.clockDinner,
+        prompt: 'Look at the clock (07:00 P.M.)! At 7 o\'clock in the evening, we have _______ with our family.',
+        acceptedAnswers: ['dinner'],
+        sampleAnswer: 'dinner',
+        explanation: 'Makan malam pada pukul 07.00 malam (19.00) disebut <strong>dinner</strong>.'
+      },
+      {
+        id: 22, type: 'isian', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '27. Murid dapat menyebutkan 2 nama makanan yang dimakan pada waktu makan tersebut.',
+        theory: 'Kosakata makanan (<em>food</em>): <strong>fried rice</strong> (nasi goreng), <strong>bread</strong> (roti), <strong>noodles</strong> (mi), <strong>fried chicken</strong> (ayam goreng), <strong>egg</strong> (telur).',
+        stimulus: `
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm">
+            <div class="font-extrabold text-emerald-900 mb-1">📖 Bacaan Singkat: Rafi's Breakfast</div>
+            <p class="text-slate-700 leading-relaxed">
+              Every morning at 06.30, Rafi has breakfast in the dining room. His mother prepares delicious food on the table. Rafi eats <strong>bread</strong> and <strong>fried egg</strong>. He also drinks a glass of <strong>milk</strong>.
+            </p>
+          </div>`,
+        prompt: 'Berdasarkan bacaan di atas, tuliskan <strong>2 nama makanan</strong> (dalam Bahasa Inggris, pisahkan dengan tanda koma) yang dimakan Rafi saat sarapan!',
+        acceptedAnswers: ['bread, fried egg', 'bread and fried egg', 'fried egg, bread', 'fried egg and bread', 'bread, egg', 'egg, bread'],
+        sampleAnswer: 'bread, fried egg',
+        explanation: 'Pada teks disebutkan Rafi makan <strong>bread</strong> (roti) dan <strong>fried egg</strong> (telur goreng).'
+      },
+      {
+        id: 23, type: 'isian', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '28. Murid dapat menyebutkan nama minuman yang diminum pada waktu makan tersebut.',
+        theory: 'Kosakata minuman (<em>drinks</em>): <strong>milk</strong> (susu), <strong>water</strong> (air putih), <strong>tea</strong> (teh), <strong>orange juice</strong> (jus jeruk).',
+        stimulus: '',
+        prompt: 'In the morning, after eating bread, Budi drinks a glass of white _______ (susu) to make his bones strong.',
+        acceptedAnswers: ['milk'],
+        sampleAnswer: 'milk',
+        explanation: 'Minuman susu dalam Bahasa Inggris adalah <strong>milk</strong>.'
+      },
+      {
+        id: 24, type: 'isian', unit: 'Unit 3: Days of the Week',
+        indicator: '29. Murid dapat mengidentifikasi nama hari (sebelum/kemarin) hari ini.',
+        theory: 'Sebelum hari Jumat (<em>Friday</em>) adalah hari Kamis (<strong>Thursday</strong>).',
+        stimulus: '',
+        prompt: 'Today is <strong>Friday</strong>. Yesterday was _______.',
+        acceptedAnswers: ['thursday'],
+        sampleAnswer: 'Thursday',
+        explanation: 'Kemarin sebelum hari Jumat (<em>Friday</em>) adalah Kamis (<strong>Thursday</strong>).'
+      },
+      {
+        id: 25, type: 'isian', unit: 'Unit 3: Days of the Week',
+        indicator: '30. Murid dapat mengidentifikasi nama hari (berikutnya/esok) hari setelah hari ini.',
+        theory: 'Setelah hari Sabtu (<em>Saturday</em>) adalah hari Minggu (<strong>Sunday</strong>).',
+        stimulus: '',
+        prompt: 'Today is <strong>Saturday</strong>. Tomorrow is _______.',
+        acceptedAnswers: ['sunday'],
+        sampleAnswer: 'Sunday',
+        explanation: 'Besok setelah hari Sabtu (<em>Saturday</em>) adalah Minggu (<strong>Sunday</strong>).'
+      },
+
+      // --- ESAI / URAIAN (26 - 30, sesuai indikator 31 - 35 di kisi-kisi) ---
+      {
+        id: 26, type: 'esai', unit: 'Unit 3: Days of the Week',
+        indicator: '31. Murid dapat menjelaskan nama hari dalam satu minggu.',
+        theory: 'Satu minggu terdiri atas <strong>7 hari</strong> (<em>seven days in a week</em>): <strong>Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday</strong>.',
+        stimulus: SVG_ASSETS.calendarWeek,
+        prompt: 'How many days are there in a week? Mention all 7 days of the week in English in order starting from Sunday!',
+        modelAnswer: 'There are seven (7) days in a week. They are Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday.',
+        rubric: [
+          'Menyebutkan jumlah 7 hari dalam seminggu (seven days).',
+          'Menyebutkan hari Sunday, Monday, Tuesday dengan ejaan benar.',
+          'Menyebutkan hari Wednesday, Thursday dengan ejaan benar.',
+          'Menyebutkan hari Friday dan Saturday dengan ejaan benar.'
+        ]
+      },
+      {
+        id: 27, type: 'esai', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '32. Murid dapat menjelaskan nama kesukaan atau hobi terhadap diri sendiri.',
+        theory: 'Untuk memperkenalkan hobi diri sendiri, gunakan kalimat: <strong>"My name is [Nama]. My hobby is [Hobi + -ing]."</strong> dan jelaskan kapan atau di mana melakukannya.',
+        stimulus: '',
+        prompt: 'Write 2 simple sentences in English about your own hobby! (Tuliskan 2 kalimat sederhana dalam Bahasa Inggris tentang hobi kesukaanmu sendiri beserta alasannya/kapan kamu melakukannya!)',
+        modelAnswer: 'My name is Aisyah. My hobby is reading books. I usually read storybooks in the afternoon because it is fun.',
+        rubric: [
+          'Menggunakan pola kalimat kepemilikan diri yang tepat ("My hobby is..." atau "I like...").',
+          'Menyebutkan nama hobi dalam Bahasa Inggris dengan tepat (misal: reading, swimming, cycling, playing football).',
+          'Menulis minimal 2 kalimat sederhana yang padu dan mudah dipahami.'
+        ]
+      },
+      {
+        id: 28, type: 'esai', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '33. Murid dapat menyusun kalimat acak menjadi kalimat yang padu dengan unsur kalimat pertanyaan tentang kesukaan atau hobi.',
+        theory: 'Pola kalimat tanya hobi: <strong>Kata Tanya (What) + to be (is) + Kepemilikan (your) + hobby + ?</strong>',
+        stimulus: '',
+        prompt: 'Arrange these scrambled words into a good question sentence about hobby:<br/><strong>hobby - is - What - favorite - your - ?</strong>',
+        modelAnswer: 'What is your favorite hobby?',
+        rubric: [
+          'Mengawali kalimat tanya dengan kata "What" (huruf kapital di awal).',
+          'Menempatkan kata kerja "is" setelah "What".',
+          'Menyusun frasa "your favorite hobby" dengan urutan yang benar dan diakhiri tanda tanya (?).'
+        ]
+      },
+      {
+        id: 29, type: 'esai', unit: 'Unit 3: Days of the Week',
+        indicator: '34. Murid dapat menyusun kalimat acak menjadi kalimat yang padu dengan unsur kalimat pertanyaan tentang nama hari dalam satu minggu.',
+        theory: 'Pola kalimat tanya menanyakan hari: <strong>What + day + is + today / tomorrow + ?</strong>',
+        stimulus: '',
+        prompt: 'Arrange these scrambled words into a good question sentence about days:<br/><strong>today - day - What - is - ?</strong>',
+        modelAnswer: 'What day is today?',
+        rubric: [
+          'Mengawali kalimat dengan "What day".',
+          'Menempatkan "is today" setelah "What day".',
+          'Mengakhiri kalimat pertanyaan dengan tanda tanya (?).'
+        ]
+      },
+      {
+        id: 30, type: 'esai', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '35. Murid dapat mengidentifikasi kegiatan waktu makan dengan menuliskannya menjadi sebuah teks kalimat yang disertai dengan nama makanan dan minuman yang dimakan pada waktu makan tertentu.',
+        theory: 'Gunakan pola: <strong>"I have [breakfast/lunch/dinner] at [jam]. I eat [makanan] and drink [minuman]."</strong>',
+        stimulus: SVG_ASSETS.clockBreakfast,
+        prompt: 'Look at the morning clock (06:30 A.M.)! Write a short paragraph (2–3 sentences) in English describing the meal time, the food you eat, and the drink you have!',
+        modelAnswer: 'I have breakfast at 06.30 in the morning. I eat bread and fried egg. I drink a glass of milk.',
+        rubric: [
+          'Mengidentifikasi waktu makan pagi dengan kata "breakfast" dan jam yang sesuai (06.30 / morning).',
+          'Menyebutkan minimal satu nama makanan dalam Bahasa Inggris (contoh: bread, fried rice, egg).',
+          'Menyebutkan minimal satu nama minuman dalam Bahasa Inggris (contoh: milk, water, tea, juice).'
+        ]
+      }
+    ];
+
+    // SET 2: SIMULASI UJIAN (30 Soal Variasi Baru, Persis Mengikuti 30 Indikator Kisi-Kisi)
+    const EXAM_QUESTIONS = [
+      {
+        id: 1, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '1. Murid dapat menunjukkan nama kesukaan atau hobi.',
+        theory: 'Kosakata hobi: <strong>painting</strong> (melukis), <strong>swimming</strong> (berenang), <strong>cycling</strong> (bersepeda), <strong>singing</strong> (menyanyi).',
+        stimulus: SVG_ASSETS.hobbyPainting,
+        prompt: 'Look at the picture! Nabila has a canvas, brushes, and colorful paints. What is her hobby?',
+        options: ['A. Her hobby is swimming', 'B. Her hobby is painting', 'C. Her hobby is cycling', 'D. Her hobby is cooking'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>swimming</em> artinya berenang.',
+          'Benar — <em>painting</em> artinya melukis menggunakan kuas dan cat di kanvas.',
+          'Salah — <em>cycling</em> artinya bersepeda.',
+          'Salah — <em>cooking</em> artinya memasak.'
+        ]
+      },
+      {
+        id: 2, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '2. Murid dapat menunjukkan nama hobi dengan melengkapi suku kata yang kurang pada kalimat.',
+        theory: 'Ejaan kata berenang adalah <strong>s - w - i - m - m - i - n - g</strong> (menggunakan dua huruf <em>m</em>).',
+        stimulus: SVG_ASSETS.hobbySwimming,
+        prompt: 'Complete the missing letters of the hobby word:<br/>"Dito likes <strong>s w _ m _ i n g</strong> with his brother every Saturday."',
+        options: ['A. i and m (swimming)', 'B. e and n (swemning)', 'C. a and m (swamming)', 'D. o and n (swomning)'],
+        answer: 0,
+        optionExplanations: [
+          'Benar — Huruf yang tepat adalah <strong>i</strong> dan <strong>m</strong> membentuk kata <em>swimming</em>.',
+          'Salah — <em>swemning</em> salah ejaan.',
+          'Salah — <em>swamming</em> salah ejaan.',
+          'Salah — <em>swomning</em> salah ejaan.'
+        ]
+      },
+      {
+        id: 3, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '3. Murid dapat mengidentifikasi kata kerja kepemilikan (her/his).',
+        theory: 'Gunakan <strong>His</strong> untuk kepemilikan laki-laki (<em>Galih / he</em>) dan <strong>Her</strong> untuk kepemilikan perempuan (<em>she</em>).',
+        stimulus: '',
+        prompt: 'Galih is a sporty boy. He loves riding a bicycle. _____ hobby is cycling.',
+        options: ['A. Her', 'B. His', 'C. She', 'D. We'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Her</em> digunakan untuk perempuan.',
+          'Benar — <em>His</em> adalah kata ganti kepemilikan untuk anak laki-laki (Galih).',
+          'Salah — <em>She</em> adalah kata ganti subjek perempuan.',
+          'Salah — <em>We</em> adalah kata ganti subjek jamak (kami).'
+        ]
+      },
+      {
+        id: 4, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '4. Murid dapat menunjukkan arti dari kalimat dalam Bahasa Sunda pada isi teks lagu.',
+        theory: 'Dalam lagu bertema kegembiraan, ungkapan Bahasa Sunda <strong>"Hate gumbira / bagja"</strong> bermakna perasaan senang dan bahagia (<em>happy</em>).',
+        stimulus: `
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm">
+            <div class="font-extrabold text-amber-900 mb-1.5">🎵 Teks Lagu Anak: "My Happy Hobby"</div>
+            <div class="italic text-slate-700 space-y-1 leading-relaxed pl-3 border-l-2 border-amber-400">
+              <p>Painting and drawing make me smile,</p>
+              <p>Playing football with friends for a while,</p>
+              <p><strong>"Haté abdi bagja pisan"</strong> every day,</p>
+              <p>Doing our hobbies in a joyful way!</p>
+            </div>
+          </div>`,
+        prompt: 'Pada teks lagu di atas, apa arti dari kalimat Bahasa Sunda <strong>"Haté abdi bagja pisan"</strong>?',
+        options: ['A. Hati saya sangat bahagia/senang', 'B. Kaki saya terasa lelah', 'C. Rumah saya sangat jauh', 'D. Buku saya tertinggal'],
+        answer: 0,
+        optionExplanations: [
+          'Benar — <em>Haté abdi</em> = hati saya, <em>bagja pisan</em> = sangat bahagia/senang.',
+          'Salah — Tidak membicarakan kaki lelah.',
+          'Salah — Tidak membicarakan jarak rumah.',
+          'Salah — Tidak membicarakan buku tertinggal.'
+        ]
+      },
+      {
+        id: 5, type: 'pg', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '5. Murid dapat mengidentifikasi bentuk Simple Present Tense pada waktu kejadian (do/does).',
+        theory: 'Gunakan <strong>Do</strong> pada kalimat tanya Simple Present Tense untuk subjek <em>you, they, we</em>.',
+        stimulus: '',
+        prompt: '_____ you eat fried rice for lunch at 12.30 p.m.?',
+        options: ['A. Does', 'B. Do', 'C. Is', 'D. Has'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Does</em> hanya untuk subjek tunggal <em>he/she/it</em>.',
+          'Benar — Subjek kalimat adalah <strong>you</strong>, sehingga kata bantu tanyanya adalah <strong>Do</strong>.',
+          'Salah — <em>Is</em> tidak dipasangkan dengan kata kerja dasar <em>eat</em>.',
+          'Salah — <em>Has</em> bukan kata bantu tanya Simple Present Tense.'
+        ]
+      },
+      {
+        id: 6, type: 'pg', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '6. Murid dapat mengidentifikasi waktu makan pada jam yang ditentukan (breakfast, lunch, dinner).',
+        theory: 'Pukul 07.00 malam (19.00) adalah waktu makan malam (<strong>dinner</strong>).',
+        stimulus: SVG_ASSETS.clockDinner,
+        prompt: 'Look at the clock! It is <strong>07:00 p.m.</strong> in the evening. Father and mother have _____ in the dining room.',
+        options: ['A. breakfast', 'B. lunch', 'C. dinner', 'D. morning snack'],
+        answer: 2,
+        optionExplanations: [
+          'Salah — <em>Breakfast</em> dilakukan pagi hari.',
+          'Salah — <em>Lunch</em> dilakukan siang hari.',
+          'Benar — Pukul 07.00 malam (<em>evening</em>) adalah waktu <strong>dinner</strong> (makan malam).',
+          'Salah — <em>Morning snack</em> adalah camilan pagi.'
+        ]
+      },
+      {
+        id: 7, type: 'pg', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '7. Murid dapat mengidentifikasi waktu jam makan dengan benar.',
+        theory: '<strong>Lunch</strong> (makan siang) dilakukan pada siang hari sekitar pukul 12.00 – 13.00.',
+        stimulus: SVG_ASSETS.clockLunch,
+        prompt: 'Kevin comes home from school and has his <strong>lunch</strong>. What time is it?',
+        options: ['A. At 06.00 in the morning', 'B. At 12.30 in the afternoon', 'C. At 07.30 in the evening', 'D. At 09.00 at night'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — Pukul 06.00 pagi adalah waktu <em>breakfast</em>.',
+          'Benar — <em>Lunch</em> (makan siang) dilakukan pada pukul 12.30 siang.',
+          'Salah — Pukul 07.30 malam adalah waktu <em>dinner</em>.',
+          'Salah — Pukul 09.00 malam sudah waktunya istirahat.'
+        ]
+      },
+      {
+        id: 8, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '8. Murid dapat menunjukkan kata kerja kepemilikan/memiliki (have/has).',
+        theory: 'Subjek jamak <strong>They</strong> (mereka) menggunakan kata kerja kepemilikan <strong>have</strong>.',
+        stimulus: '',
+        prompt: 'Tina and Rani like drawing. They _____ many color pencils.',
+        options: ['A. has', 'B. have', 'C. is', 'D. does'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Has</em> digunakan untuk subjek tunggal (1 orang).',
+          'Benar — Subjeknya adalah <strong>They</strong> (jamak), sehingga menggunakan <strong>have</strong>.',
+          'Salah — <em>Is</em> bukan kata kerja memiliki.',
+          'Salah — <em>Does</em> bukan kata kerja memiliki.'
+        ]
+      },
+      {
+        id: 9, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '9. Murid dapat mengidentifikasi dua hari setelah hari ini (lusa).',
+        theory: 'Dua hari setelah <em>Wednesday</em> (Rabu) adalah <em>Friday</em> (Jumat).',
+        stimulus: SVG_ASSETS.calendarWeek,
+        prompt: 'Today is <strong>Wednesday</strong>. Two days after today (<em>the day after tomorrow</em>) is _____.',
+        options: ['A. Thursday', 'B. Friday', 'C. Saturday', 'D. Tuesday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Thursday</em> (Kamis) adalah 1 hari setelah Rabu.',
+          'Benar — 2 hari setelah Rabu (<em>Wednesday</em>) adalah Jumat (<strong>Friday</strong>).',
+          'Salah — <em>Saturday</em> adalah 3 hari setelah Rabu.',
+          'Salah — <em>Tuesday</em> adalah 1 hari sebelum Rabu.'
+        ]
+      },
+      {
+        id: 10, type: 'pg', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '10. Murid dapat mengidentifikasi bentuk pertanyaan (where/what) dengan melengkapi kata awalan pada kalimat pertanyaan.',
+        theory: 'Gunakan <strong>Where</strong> (Di mana) untuk menanyakan lokasi/tempat melakukan hobi.',
+        stimulus: '',
+        prompt: '"_____ do you usually swim?"<br/>"I usually swim in the swimming pool."',
+        options: ['A. What', 'B. Where', 'C. Who', 'D. Why'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>What</em> menanyakan benda/kegiatan, bukan tempat.',
+          'Benar — <em>Where</em> artinya di mana, sesuai dengan jawaban tempat (<em>in the swimming pool</em>).',
+          'Salah — <em>Who</em> menanyakan orang.',
+          'Salah — <em>Why</em> menanyakan alasan.'
+        ]
+      },
+      {
+        id: 11, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '11. Murid dapat menerjemahkan 7 nama hari dalam Bahasa Inggris.',
+        theory: 'Hari <strong>Selasa</strong> dalam Bahasa Inggris adalah <strong>Tuesday</strong>.',
+        stimulus: '',
+        prompt: 'Hari <strong>"Selasa"</strong> dalam Bahasa Inggris ditulis ....',
+        options: ['A. Thursday', 'B. Tuesday', 'C. Sunday', 'D. Saturday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Thursday</em> artinya hari Kamis.',
+          'Benar — <strong>Tuesday</strong> artinya hari Selasa.',
+          'Salah — <em>Sunday</em> artinya hari Minggu.',
+          'Salah — <em>Saturday</em> artinya hari Sabtu.'
+        ]
+      },
+      {
+        id: 12, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '12. Murid dapat menerjemahkan 7 nama hari dalam Bahasa Indonesia.',
+        theory: '<strong>Thursday</strong> artinya hari <strong>Kamis</strong>.',
+        stimulus: '',
+        prompt: 'The Indonesian translation of <strong>"Thursday"</strong> is ....',
+        options: ['A. Selasa', 'B. Kamis', 'C. Jumat', 'D. Minggu'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — Selasa adalah <em>Tuesday</em>.',
+          'Benar — <strong>Thursday</strong> artinya hari Kamis.',
+          'Salah — Jumat adalah <em>Friday</em>.',
+          'Salah — Minggu adalah <em>Sunday</em>.'
+        ]
+      },
+      {
+        id: 13, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '13. Murid dapat mengidentifikasi nama hari untuk pelaksanaan kegiatan upacara yang diadakan di sekolah.',
+        theory: 'Upacara bendera sekolah dilaksanakan pada hari Senin (<strong>Monday</strong>).',
+        stimulus: SVG_ASSETS.flagCeremony,
+        prompt: 'Every _____, all students wear neat uniforms to join the flag ceremony at school.',
+        options: ['A. Monday', 'B. Sunday', 'C. Saturday', 'D. Thursday'],
+        answer: 0,
+        optionExplanations: [
+          'Benar — Upacara bendera rutin diadakan setiap hari Senin (<strong>Monday</strong>).',
+          'Salah — <em>Sunday</em> adalah hari Minggu (libur).',
+          'Salah — <em>Saturday</em> adalah hari Sabtu.',
+          'Salah — <em>Thursday</em> adalah hari Kamis.'
+        ]
+      },
+      {
+        id: 14, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '14. Murid dapat menyebutkan nama hari (berikutnya/esok) hari setelah hari ini pada kalimat percakapan.',
+        theory: 'Hari setelah <em>Monday</em> (Senin) adalah <em>Tuesday</em> (Selasa).',
+        stimulus: `
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
+            <div class="font-extrabold text-blue-900 mb-1">💬 Dialog Lengkap: Bagas &amp; Sinta</div>
+            <p><strong>Bagas:</strong> "Sinta, what day is today?"</p>
+            <p><strong>Sinta:</strong> "Today is <strong>Monday</strong>. We just finished the flag ceremony."</p>
+            <p><strong>Bagas:</strong> "And what day is <strong>tomorrow</strong>?"</p>
+            <p><strong>Sinta:</strong> "Tomorrow is _____. We will have English class!"</p>
+          </div>`,
+        prompt: 'What day completes Sinta\'s answer in the dialogue above?',
+        options: ['A. Sunday', 'B. Tuesday', 'C. Wednesday', 'D. Friday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Sunday</em> adalah hari kemarin sebelum Senin.',
+          'Benar — Hari setelah Senin (<em>Monday</em>) adalah Selasa (<strong>Tuesday</strong>).',
+          'Salah — <em>Wednesday</em> adalah dua hari setelah Senin.',
+          'Salah — <em>Friday</em> adalah hari Jumat.'
+        ]
+      },
+      {
+        id: 15, type: 'pg', unit: 'Unit 3: Days of the Week',
+        indicator: '15. Murid dapat mengidentifikasi nama hari (sebelum/kemarin) hari ini.',
+        theory: 'Hari sebelum <em>Thursday</em> (Kamis) adalah <em>Wednesday</em> (Rabu).',
+        stimulus: '',
+        prompt: 'Today is <strong>Thursday</strong>. Yesterday was _____.',
+        options: ['A. Friday', 'B. Wednesday', 'C. Tuesday', 'D. Saturday'],
+        answer: 1,
+        optionExplanations: [
+          'Salah — <em>Friday</em> adalah hari esok setelah Kamis.',
+          'Benar — Satu hari sebelum Kamis (<em>Thursday</em>) adalah Rabu (<strong>Wednesday</strong>).',
+          'Salah — <em>Tuesday</em> adalah dua hari sebelum Kamis.',
+          'Salah — <em>Saturday</em> adalah hari Sabtu.'
+        ]
+      },
+
+      // --- ISIAN SINGKAT VARIASI (16 - 25) ---
+      {
+        id: 16, type: 'isian', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '21. Murid dapat mengidentifikasi nama hobi serta menuliskannya dengan ejaan yang benar.',
+        theory: 'Ejaan hobi berenang adalah <strong>swimming</strong> (dengan huruf ganda <em>mm</em>).',
+        stimulus: '',
+        prompt: 'Tuliskan bahasa Inggris dari hobi <strong>"berenang"</strong> dengan ejaan yang benar: <em>Fajar likes _______ in the pool.</em>',
+        acceptedAnswers: ['swimming'],
+        sampleAnswer: 'swimming',
+        explanation: 'Hobi berenang dalam Bahasa Inggris ditulis <strong>swimming</strong>.'
+      },
+      {
+        id: 17, type: 'isian', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '22. Murid dapat menyebutkan kesukaan atau hobi.',
+        theory: 'Menari dalam Bahasa Inggris adalah <strong>dancing</strong>.',
+        stimulus: '',
+        prompt: 'Nadia joins a traditional dance club. Her hobby is _______ (menari).',
+        acceptedAnswers: ['dancing'],
+        sampleAnswer: 'dancing',
+        explanation: 'Menari dalam Bahasa Inggris adalah <strong>dancing</strong>.'
+      },
+      {
+        id: 18, type: 'isian', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '23. Murid dapat mengidentifikasi melalui gambar yang tersedia dengan menuliskan nama kesukaannya.',
+        theory: 'Bersepeda dalam Bahasa Inggris adalah <strong>cycling</strong>.',
+        stimulus: SVG_ASSETS.hobbyCycling,
+        prompt: 'Look at the bicycle picture above! Write the hobby name in English: <em>His hobby is _______.</em>',
+        acceptedAnswers: ['cycling', 'riding a bicycle', 'biking'],
+        sampleAnswer: 'cycling',
+        explanation: 'Gambar menunjukkan sepeda, nama hobinya adalah <strong>cycling</strong>.'
+      },
+      {
+        id: 19, type: 'isian', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '24. Murid dapat menyusun huruf acak menjadi kata yang padu dengan unsur nama hobi.',
+        theory: 'Susun huruf acak: <code>R - E - A - D - I - N - G</code> → <strong>reading</strong>.',
+        stimulus: '',
+        prompt: 'Susunlah huruf acak berikut menjadi nama hobi yang padu:<br/><strong>E - A - R - I - D - G - N</strong> = _______',
+        acceptedAnswers: ['reading'],
+        sampleAnswer: 'reading',
+        explanation: 'Huruf acak <code>E-A-R-I-D-G-N</code> jika disusun menjadi <strong>reading</strong> (membaca).'
+      },
+      {
+        id: 20, type: 'isian', unit: 'Unit 3: Days of the Week',
+        indicator: '25. Murid dapat mengidentifikasi nama hari (berikutnya/esok) hari setelah hari ini.',
+        theory: 'Setelah hari Kamis (<em>Thursday</em>) adalah hari Jumat (<strong>Friday</strong>).',
+        stimulus: '',
+        prompt: 'Today is <strong>Thursday</strong>. Tomorrow is _______.',
+        acceptedAnswers: ['friday'],
+        sampleAnswer: 'Friday',
+        explanation: 'Hari setelah Kamis (<em>Thursday</em>) adalah Jumat (<strong>Friday</strong>).'
+      },
+      {
+        id: 21, type: 'isian', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '26. Murid dapat mengidentifikasi waktu makan (breakfast, lunch, dinner).',
+        theory: 'Makan siang pada pukul 12.30 siang adalah <strong>lunch</strong>.',
+        stimulus: SVG_ASSETS.clockLunch,
+        prompt: 'Look at the clock (12:30 P.M.)! At half past twelve in the afternoon, we have _______.',
+        acceptedAnswers: ['lunch'],
+        sampleAnswer: 'lunch',
+        explanation: 'Makan siang pada pukul 12.30 disebut <strong>lunch</strong>.'
+      },
+      {
+        id: 22, type: 'isian', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '27. Murid dapat menyebutkan 2 nama makanan yang dimakan pada waktu makan tersebut.',
+        theory: 'Sebutkan dua makanan dalam bacaan: <strong>fried rice</strong> dan <strong>fried chicken</strong>.',
+        stimulus: `
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm">
+            <div class="font-extrabold text-emerald-900 mb-1">📖 Bacaan Singkat: Tari's Lunch</div>
+            <p class="text-slate-700 leading-relaxed">
+              At 12.30 p.m., Tari has lunch with her sister. On the dining table, there are <strong>fried rice</strong> and <strong>fried chicken</strong>. For the drink, Tari chooses fresh <strong>orange juice</strong>.
+            </p>
+          </div>`,
+        prompt: 'Berdasarkan bacaan di atas, tuliskan <strong>2 nama makanan</strong> (dalam Bahasa Inggris, pisahkan dengan tanda koma) yang dimakan Tari saat makan siang!',
+        acceptedAnswers: ['fried rice, fried chicken', 'fried rice and fried chicken', 'fried chicken, fried rice', 'fried chicken and fried rice'],
+        sampleAnswer: 'fried rice, fried chicken',
+        explanation: 'Dalam bacaan disebutkan Tari makan <strong>fried rice</strong> dan <strong>fried chicken</strong>.'
+      },
+      {
+        id: 23, type: 'isian', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '28. Murid dapat menyebutkan nama minuman yang diminum pada waktu makan tersebut.',
+        theory: 'Air putih dalam Bahasa Inggris adalah <strong>water</strong> (atau <em>tea</em> / <em>orange juice</em>).',
+        stimulus: '',
+        prompt: 'After dinner, Hana drinks a glass of fresh _______ (air putih).',
+        acceptedAnswers: ['water'],
+        sampleAnswer: 'water',
+        explanation: 'Air putih dalam Bahasa Inggris adalah <strong>water</strong>.'
+      },
+      {
+        id: 24, type: 'isian', unit: 'Unit 3: Days of the Week',
+        indicator: '29. Murid dapat mengidentifikasi nama hari (sebelum/kemarin) hari ini.',
+        theory: 'Sebelum hari Rabu (<em>Wednesday</em>) adalah hari Selasa (<strong>Tuesday</strong>).',
+        stimulus: '',
+        prompt: 'Today is <strong>Wednesday</strong>. Yesterday was _______.',
+        acceptedAnswers: ['tuesday'],
+        sampleAnswer: 'Tuesday',
+        explanation: 'Kemarin sebelum hari Rabu (<em>Wednesday</em>) adalah Selasa (<strong>Tuesday</strong>).'
+      },
+      {
+        id: 25, type: 'isian', unit: 'Unit 3: Days of the Week',
+        indicator: '30. Murid dapat mengidentifikasi nama hari (berikutnya/esok) hari setelah hari ini.',
+        theory: 'Setelah hari Minggu (<em>Sunday</em>) adalah hari Senin (<strong>Monday</strong>).',
+        stimulus: '',
+        prompt: 'Today is <strong>Sunday</strong>. Tomorrow is _______.',
+        acceptedAnswers: ['monday'],
+        sampleAnswer: 'Monday',
+        explanation: 'Besok setelah hari Minggu (<em>Sunday</em>) adalah Senin (<strong>Monday</strong>).'
+      },
+
+      // --- ESAI VARIASI (26 - 30) ---
+      {
+        id: 26, type: 'esai', unit: 'Unit 3: Days of the Week',
+        indicator: '31. Murid dapat menjelaskan nama hari dalam satu minggu.',
+        theory: 'Satu minggu memiliki 7 hari: <em>Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday</em>.',
+        stimulus: SVG_ASSETS.calendarWeek,
+        prompt: 'Explain how many days are in a week and list all 7 days in English starting from Monday!',
+        modelAnswer: 'There are seven days in a week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.',
+        rubric: [
+          'Menyebutkan jumlah 7 hari dalam satu minggu (seven days).',
+          'Menyebutkan urutan hari mulai Monday, Tuesday, Wednesday, Thursday.',
+          'Menyebutkan hari Friday, Saturday, dan Sunday dengan ejaan tepat.'
+        ]
+      },
+      {
+        id: 27, type: 'esai', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '32. Murid dapat menjelaskan nama kesukaan atau hobi terhadap diri sendiri.',
+        theory: 'Gunakan kalimat <em>"I like..."</em> atau <em>"My hobby is..."</em> untuk menjelaskan hobi diri sendiri.',
+        stimulus: '',
+        prompt: 'Write 2 simple sentences in English telling about your favorite hobby and with whom you do it!',
+        modelAnswer: 'My favorite hobby is playing football. I usually play football with my friends in the field.',
+        rubric: [
+          'Menyebutkan kalimat hobi diri sendiri ("My hobby is..." atau "I like...").',
+          'Menggunakan kosakata hobi Bahasa Inggris yang benar.',
+          'Menjelaskan teman atau tempat melakukan hobi dalam kalimat yang padu.'
+        ]
+      },
+      {
+        id: 28, type: 'esai', unit: 'Unit 1: Hobbies & Likes',
+        indicator: '33. Murid dapat menyusun kalimat acak menjadi kalimat yang padu dengan unsur kalimat pertanyaan tentang kesukaan atau hobi.',
+        theory: 'Susunan kalimat tanya: <strong>What + is + your + sister\'s + hobby + ?</strong>',
+        stimulus: '',
+        prompt: 'Arrange these scrambled words into a good question sentence:<br/><strong>hobby - What - your - is - sister\'s - ?</strong>',
+        modelAnswer: "What is your sister's hobby?",
+        rubric: [
+          'Memulai kalimat dengan kata tanya "What".',
+          'Menempatkan kata kerja "is" setelah "What".',
+          'Menyusun frasa "your sister\'s hobby" dan mengakhirinya dengan tanda tanya (?).'
+        ]
+      },
+      {
+        id: 29, type: 'esai', unit: 'Unit 3: Days of the Week',
+        indicator: '34. Murid dapat menyusun kalimat acak menjadi kalimat yang padu dengan unsur kalimat pertanyaan tentang nama hari dalam satu minggu.',
+        theory: 'Susunan kalimat tanya: <strong>What + day + is + tomorrow + ?</strong>',
+        stimulus: '',
+        prompt: 'Arrange these scrambled words into a good question sentence:<br/><strong>is - tomorrow - What - day - ?</strong>',
+        modelAnswer: 'What day is tomorrow?',
+        rubric: [
+          'Memulai kalimat dengan "What day".',
+          'Menempatkan "is tomorrow" setelahnya.',
+          'Mengakhiri kalimat pertanyaan dengan tanda tanya (?).'
+        ]
+      },
+      {
+        id: 30, type: 'esai', unit: 'Unit 2: Meal Times, Food & Drinks',
+        indicator: '35. Murid dapat mengidentifikasi kegiatan waktu makan dengan menuliskannya menjadi sebuah teks kalimat yang disertai dengan nama makanan dan minuman yang dimakan pada waktu makan tertentu.',
+        theory: 'Tuliskan waktu makan siang (<em>lunch</em>) beserta makanan dan minumannya dalam Bahasa Inggris.',
+        stimulus: SVG_ASSETS.clockLunch,
+        prompt: 'Look at the afternoon clock (12:30 P.M.)! Write 2–3 sentences in English about your lunch time, what food you eat, and what drink you have!',
+        modelAnswer: 'I have lunch at 12.30 in the afternoon. I eat fried rice and chicken. I drink cold orange juice.',
+        rubric: [
+          'Menyebutkan waktu makan siang ("lunch") dan jam yang sesuai (12.30 / afternoon).',
+          'Menyebutkan minimal satu nama makanan dalam Bahasa Inggris (misal: fried rice, noodles, chicken).',
+          'Menyebutkan minimal satu nama minuman dalam Bahasa Inggris (misal: orange juice, water, tea).'
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEY = 'asas_bing_kls3_2026_state_v1';
+    const API_KEY_STORAGE = 'asas_gemini_api_key_v1';
+
+    let state = {
+      mode: 'practice', // 'practice' | 'exam'
+      practice: {
+        currentIdx: 0,
+        answers: {},     // { [qId]: { value, checked, isCorrect, aiEval, selfChecks } }
+      },
+      exam: {
+        started: false,
+        submitted: false,
+        currentIdx: 0,
+        timeLeft: 60 * 60, // 3600 seconds
+        answers: {},     // { [qId]: { value, aiEval, selfChecks } }
+      }
+    };
+
+    let timerInterval = null;
+    let cachedActiveModel = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            practice: { ...state.practice, ...(parsed.practice || {}) },
+            exam: { ...state.exam, ...(parsed.exam || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Gagal membaca localStorage:', e);
+      }
+      updateApiStatusIndicator();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Gagal menyimpan localStorage:', e);
+      }
+    }
+
+    function getApiKey() {
+      return (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+    }
+
+    function updateApiStatusIndicator() {
+      const dot = document.getElementById('api-status-dot');
+      if (!dot) return;
+      if (getApiKey()) {
+        dot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white';
+      } else {
+        dot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white';
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white',
+        warning: 'bg-amber-600 text-white'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 animate-fade-up ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s';
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+
+    /*************************************************************************
+     * 4. GEMINI API AUTO-DISCOVERY ENGINE (ANTI-404) & SEMANTIC EVALUATOR
+     *************************************************************************/
+    async function discoverActiveModel(rawKey) {
+      const apiKey = (rawKey || getApiKey()).trim();
+      if (!apiKey) {
+        throw new Error('API Key Gemini belum diisi. Klik ikon ⚙️ di pojok kanan atas untuk menambahkan API Key.');
+      }
+
+      const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+      let res;
+      try {
+        res = await fetch(listUrl);
+      } catch (networkErr) {
+        throw new Error('Gagal terhubung ke server Gemini API (periksa koneksi internet atau batasan sandbox iframe pratinjau).');
+      }
+
+      if (!res.ok) {
+        let errDetail = '';
+        try {
+          const errJson = await res.json();
+          errDetail = errJson?.error?.message || '';
+        } catch (_) {}
+        if (res.status === 400 || res.status === 403) {
+          throw new Error(`API Key tidak valid atau ditolak (${res.status}): ${errDetail}`);
+        }
+        if (res.status === 429) {
+          throw new Error('Kuota Gemini API habis (HTTP 429). Coba beberapa saat lagi atau gunakan kunci lain.');
+        }
+        throw new Error(`Gagal memeriksa daftar model Gemini (HTTP ${res.status}): ${errDetail}`);
+      }
+
+      const data = await res.json();
+      const models = Array.isArray(data.models) ? data.models : [];
+
+      // Filter only models supporting generateContent
+      const validModels = models.filter(m =>
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes('generateContent') &&
+        typeof m.name === 'string'
+      );
+
+      if (validModels.length === 0) {
+        throw new Error('Tidak ditemukan model aktif yang mendukung generateContent pada API Key ini.');
+      }
+
+      // Prioritize active flash models sequentially (avoiding retired/deprecated names)
+      const priorityPatterns = [
+        /models\/gemini-2\.5-flash$/i,
+        /models\/gemini-2\.5-flash-lite$/i,
+        /models\/gemini-2\.0-flash$/i,
+        /models\/gemini-2\.0-flash-lite$/i,
+        /models\/gemini-1\.5-flash$/i,
+        /flash/i,
+        /gemini/i
+      ];
+
+      const orderedCandidates = [];
+      for (const pattern of priorityPatterns) {
+        for (const m of validModels) {
+          if (pattern.test(m.name) && !orderedCandidates.includes(m.name)) {
+            orderedCandidates.push(m.name);
+          }
+        }
+      }
+
+      cachedActiveModel = orderedCandidates[0];
+      return orderedCandidates; // e.g., ["models/gemini-2.5-flash", "models/gemini-2.0-flash", ...]
+    }
+
+    async function callGeminiWithFallback(promptText, systemInstruction = '', expectJson = false) {
+      const apiKey = getApiKey();
+      const candidates = await discoverActiveModel(apiKey);
+      let lastError = null;
+
+      for (const modelFullName of candidates) {
+        // modelFullName already starts with "models/..."
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/${modelFullName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const payload = {
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: systemInstruction ? `${systemInstruction}\n\n${promptText}` : promptText }]
+            }
+          ]
+        };
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (response.status === 404) {
+            lastError = new Error(`Model ${modelFullName} tidak tersedia (404), mencoba fallback...`);
+            continue;
+          }
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            const msg = errData?.error?.message || `HTTP ${response.status}`;
+            if (response.status === 429) {
+              lastError = new Error(`Kuota model ${modelFullName} penuh (429). Mencoba model cadangan...`);
+              continue;
+            }
+            throw new Error(`Error Gemini API (${response.status}): ${msg}`);
+          }
+
+          const result = await response.json();
+          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (!rawText) {
+            throw new Error('Respons AI kosong.');
+          }
+
+          cachedActiveModel = modelFullName;
+
+          if (expectJson) {
+            const cleaned = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+            const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+            if (!jsonMatch) {
+              throw new Error('Format JSON dari AI tidak terbaca.');
+            }
+            return JSON.parse(jsonMatch[0]);
+          }
+          return rawText;
+        } catch (err) {
+          lastError = err;
+          if (!String(err.message).includes('404') && !String(err.message).includes('429')) {
+            throw err;
+          }
+        }
+      }
+
+      throw lastError || new Error('Semua kandidat model Gemini gagal merespons.');
+    }
+
+    async function evaluateEssayWithAI(questionObj, userAnswer) {
+      const sysPrompt = `Kamu adalah guru Bahasa Inggris SD Kelas 3 yang ramah, objektif, dan edukatif.
+Tugasmu menilai jawaban esai siswa berdasarkan MAKNA & ESENSI (penilaian semantik), bukan pencocokan kata persis. Jika siswa memparafrase dengan benar dan mencakup konsep kunci, berikan nilai penuh.
+Kembalikan HANYA objek JSON valid tanpa teks tambahan dengan struktur persis berikut:
+{
+  "score": 85,
+  "correctPoints": ["Poin yang sudah benar dari jawaban siswa"],
+  "missingPoints": ["Konsep penting yang masih kurang atau terlewat"],
+  "feedback": "Penjelasan konstruktif ramah anak dalam Bahasa Indonesia beserta contoh jawaban ideal."
+}`;
+
+      const userPrompt = `Pertanyaan: ${questionObj.prompt.replace(/<[^>]*>/g, ' ')}
+Jawaban Model Referensi: ${questionObj.modelAnswer}
+Rubrik Konsep Kunci:
+${questionObj.rubric.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+
+Jawaban Siswa: "${userAnswer}"`;
+
+      const parsed = await callGeminiWithFallback(userPrompt, sysPrompt, true);
+      return {
+        score: Math.min(100, Math.max(0, Number(parsed.score) || 0)),
+        correctPoints: Array.isArray(parsed.correctPoints) ? parsed.correctPoints : [],
+        missingPoints: Array.isArray(parsed.missingPoints) ? parsed.missingPoints : [],
+        feedback: parsed.feedback || 'Evaluasi selesai.'
+      };
+    }
+
+    /*************************************************************************
+     * 5. RENDERING & INTERACTION LOGIC
+     *************************************************************************/
+    function getActiveQuestions() {
+      return state.mode === 'practice' ? PRACTICE_QUESTIONS : EXAM_QUESTIONS;
+    }
+
+    function getActiveStore() {
+      return state.mode === 'practice' ? state.practice : state.exam;
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[.!?]+$/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function checkIsianCorrect(q, userVal) {
+      const normUser = normalizeAnswer(userVal);
+      if (!normUser) return false;
+      return q.acceptedAnswers.some(ans => normalizeAnswer(ans) === normUser);
+    }
+
+    function computePracticeScore() {
+      let earned = 0;
+      const maxPoints = 15 * 2 + 10 * 3 + 5 * 8; // 30 + 30 + 40 = 100
+      PRACTICE_QUESTIONS.forEach(q => {
+        const rec = state.practice.answers[q.id];
+        if (!rec) return;
+        if (q.type === 'pg' && rec.checked && rec.isCorrect) earned += 2;
+        if (q.type === 'isian' && rec.checked && rec.isCorrect) earned += 3;
+        if (q.type === 'esai') {
+          if (rec.aiEval && typeof rec.aiEval.score === 'number') {
+            earned += (rec.aiEval.score / 100) * 8;
+          } else if (Array.isArray(rec.selfChecks) && q.rubric.length > 0) {
+            const checkedCount = rec.selfChecks.filter(Boolean).length;
+            earned += (checkedCount / q.rubric.length) * 8;
+          }
+        }
+      });
+      return Math.round((earned / maxPoints) * 100);
+    }
+
+    function renderNavigation() {
+      const questions = getActiveQuestions();
+      const store = getActiveStore();
+      const isExamActive = state.mode === 'exam' && !state.exam.submitted;
+
+      const pgContainer = document.getElementById('nav-grid-pg');
+      const isianContainer = document.getElementById('nav-grid-isian');
+      const esaiContainer = document.getElementById('nav-grid-esai');
+
+      pgContainer.innerHTML = '';
+      isianContainer.innerHTML = '';
+      esaiContainer.innerHTML = '';
+
+      let answeredTotal = 0;
+      let pgDone = 0, isianDone = 0, esaiDone = 0;
+
+      questions.forEach((q, idx) => {
+        const rec = store.answers[q.id];
+        const isCurrent = idx === store.currentIdx;
+        const hasValue = rec && rec.value !== undefined && String(rec.value).trim() !== '';
+
+        if (hasValue) {
+          answeredTotal++;
+          if (q.type === 'pg') pgDone++;
+          if (q.type === 'isian') isianDone++;
+          if (q.type === 'esai') esaiDone++;
+        }
+
+        let btnStyle = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (isCurrent) {
+          btnStyle = 'bg-blue-600 text-white border-blue-700 ring-2 ring-blue-300';
+        } else if (isExamActive) {
+          if (hasValue) btnStyle = 'bg-indigo-500 text-white border-indigo-600';
+        } else {
+          // Practice mode or Exam post-submit
+          if (q.type === 'pg' || q.type === 'isian') {
+            if (rec && rec.checked) {
+              btnStyle = rec.isCorrect
+                ? 'bg-emerald-500 text-white border-emerald-600'
+                : 'bg-rose-500 text-white border-rose-600';
+            }
+          } else if (q.type === 'esai') {
+            const hasEval = rec && (rec.aiEval || (rec.selfChecks && rec.selfChecks.some(Boolean)));
+            if (hasEval) btnStyle = 'bg-emerald-500 text-white border-emerald-600';
+            else if (hasValue) btnStyle = 'bg-amber-400 text-slate-900 border-amber-500';
+          }
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        btn.className = `h-8 rounded-lg border font-bold text-xs transition flex items-center justify-center ${btnStyle}`;
+        btn.addEventListener('click', () => {
+          store.currentIdx = idx;
+          saveState();
+          renderApp();
+        });
+
+        if (q.type === 'pg') pgContainer.appendChild(btn);
+        else if (q.type === 'isian') isianContainer.appendChild(btn);
+        else esaiContainer.appendChild(btn);
+      });
+
+      document.getElementById('count-pg').textContent = `${pgDone}/15`;
+      document.getElementById('count-isian').textContent = `${isianDone}/10`;
+      document.getElementById('count-esai').textContent = `${esaiDone}/5`;
+      document.getElementById('progress-answered').textContent = answeredTotal;
+      document.getElementById('progress-score').textContent = computePracticeScore();
+
+      // Legend visibility
+      document.getElementById('legend-correct').classList.toggle('hidden', isExamActive);
+      document.getElementById('legend-wrong').classList.toggle('hidden', isExamActive);
+      document.getElementById('legend-answered').classList.toggle('hidden', !isExamActive);
+    }
+
+    function buildSymbolToolbar(targetInputId) {
+      const symbols = ['×', '÷', '²', '³', '√', '±', '≈', '→', '°', 'é', 'è', 'eu', "'", '?', '.'];
+      const bar = document.createElement('div');
+      bar.className = 'flex flex-wrap items-center gap-1 p-2 rounded-xl bg-slate-100 border border-slate-200 mb-2';
+      const label = document.createElement('span');
+      label.className = 'text-[11px] font-bold text-slate-500 mr-1';
+      label.textContent = 'Simbol Cepat:';
+      bar.appendChild(label);
+
+      symbols.forEach(sym => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = sym;
+        b.className = 'min-w-[28px] h-7 px-2 rounded-lg bg-white hover:bg-blue-50 hover:text-blue-700 border border-slate-200 text-xs font-bold text-slate-700 transition';
+        b.addEventListener('click', () => {
+          const el = document.getElementById(targetInputId);
+          if (!el) return;
+          const start = el.selectionStart ?? el.value.length;
+          const end = el.selectionEnd ?? el.value.length;
+          el.value = el.value.slice(0, start) + sym + el.value.slice(end);
+          el.focus();
+          el.setSelectionRange(start + sym.length, start + sym.length);
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        bar.appendChild(b);
+      });
+      return bar;
+    }
+
+    function renderIndicatorAndTheoryBox(q) {
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 animate-fade-up">
+          <div class="flex items-center gap-2 text-xs font-extrabold text-indigo-700 uppercase tracking-wider">
+            <span>📌 Indikator Kisi-Kisi &amp; Konsep Teori</span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 bg-white p-2.5 rounded-xl border border-slate-200/80">
+            Indikator: ${q.indicator}
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Konsep Pelajaran:</strong> ${q.theory}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionCard() {
+      const questions = getActiveQuestions();
+      const store = getActiveStore();
+      const q = questions[store.currentIdx];
+      const rec = store.answers[q.id] || {};
+      const isExamRunning = state.mode === 'exam' && !state.exam.submitted;
+
+      // Badges
+      document.getElementById('q-number-badge').textContent = `Soal No. ${q.id}`;
+      const typeMap = { pg: 'Pilihan Ganda', isian: 'Isian Singkat', esai: 'Uraian / Esai' };
+      document.getElementById('q-type-badge').textContent = typeMap[q.type];
+      document.getElementById('q-unit-badge').textContent = q.unit;
+      document.getElementById('nav-unit-badge').textContent = q.unit.split(':')[0];
+      document.getElementById('q-bottom-counter').textContent = `${store.currentIdx + 1} dari ${questions.length}`;
+
+      // Stimulus
+      const stimEl = document.getElementById('q-stimulus-container');
+      if (q.stimulus) {
+        stimEl.innerHTML = q.stimulus;
+        stimEl.classList.remove('hidden');
+      } else {
+        stimEl.innerHTML = '';
+        stimEl.classList.add('hidden');
+      }
+
+      // Prompt
+      document.getElementById('q-prompt').innerHTML = q.prompt;
+
+      // Interaction Area & Feedback Area
+      const interArea = document.getElementById('q-interaction-area');
+      const fbArea = document.getElementById('q-feedback-area');
+      interArea.innerHTML = '';
+      fbArea.innerHTML = '';
+      fbArea.classList.add('hidden');
+
+      if (q.type === 'pg') {
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = rec.value === optIdx;
+          const isLocked = !isExamRunning && rec.checked;
+
+          let cardClass = 'border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
+          let badgeClass = 'bg-slate-100 text-slate-700';
+
+          if (isExamRunning) {
+            if (isSelected) {
+              cardClass = 'border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-200';
+              badgeClass = 'bg-blue-600 text-white';
+            }
+          } else if (isLocked) {
+            if (optIdx === q.answer) {
+              cardClass = 'border-emerald-500 bg-emerald-50 text-emerald-950';
+              badgeClass = 'bg-emerald-600 text-white';
+            } else if (isSelected && optIdx !== q.answer) {
+              cardClass = 'border-rose-500 bg-rose-50 text-rose-950';
+              badgeClass = 'bg-rose-600 text-white';
+            } else {
+              cardClass = 'border-slate-200 bg-slate-50/60 text-slate-500';
+            }
+          }
+
+          const letter = ['A', 'B', 'C', 'D'][optIdx];
+          const cleanOpt = optText.replace(/^[A-D]\.\s*/, '');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-center gap-3.5 ${cardClass}`;
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-lg font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 ${badgeClass}">${letter}</span>
+            <span class="text-sm sm:text-base font-semibold flex-1">${cleanOpt}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            if (isExamRunning) {
+              store.answers[q.id] = { value: optIdx };
+              saveState();
+              renderApp();
+            } else {
+              const isCorrect = optIdx === q.answer;
+              store.answers[q.id] = { value: optIdx, checked: true, isCorrect };
+              saveState();
+              renderApp();
+            }
+          });
+
+          interArea.appendChild(btn);
+        });
+
+        // Show Feedback + All Options Breakdown + Indicator ONLY after answered in Practice Mode
+        if (!isExamRunning && rec.checked) {
+          fbArea.classList.remove('hidden');
+          const statusBanner = rec.isCorrect
+            ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <div class="font-extrabold text-sm sm:text-base mb-1">✅ Jawaban Kamu Benar!</div>
+                <p class="text-xs sm:text-sm">${q.optionExplanations[rec.value]}</p>
+              </div>`
+            : `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900">
+                <div class="font-extrabold text-sm sm:text-base mb-1">❌ Jawaban Kurang Tepat</div>
+                <p class="text-xs sm:text-sm mb-1">${q.optionExplanations[rec.value]}</p>
+                <p class="text-xs sm:text-sm font-bold text-emerald-800">Kunci Jawaban Benar: ${q.options[q.answer]}</p>
+              </div>`;
+
+          const breakdownHtml = `
+            <details class="rounded-2xl border border-slate-200 bg-white p-3.5">
+              <summary class="text-xs font-extrabold text-slate-700 cursor-pointer select-none">
+                🔍 Lihat Bedah Alasan Semua Pilihan (A, B, C, dan D)
+              </summary>
+              <ul class="mt-3 space-y-2 text-xs text-slate-700 border-t border-slate-100 pt-2.5">
+                ${q.options.map((o, i) => `
+                  <li class="p-2 rounded-lg ${i === q.answer ? 'bg-emerald-50/80 font-semibold text-emerald-900' : 'bg-slate-50'}">
+                    <strong>${o}:</strong> ${q.optionExplanations[i]}
+                  </li>
+                `).join('')}
+              </ul>
+            </details>
+          `;
+
+          fbArea.innerHTML = statusBanner + breakdownHtml + renderIndicatorAndTheoryBox(q);
+        }
+
+      } else if (q.type === 'isian') {
+        const inputId = `isian-input-${q.id}`;
+        interArea.appendChild(buildSymbolToolbar(inputId));
+
+        const inputWrap = document.createElement('div');
+        inputWrap.className = 'flex flex-col sm:flex-row gap-2.5';
+        inputWrap.innerHTML = `
+          <input id="${inputId}" type="text" value="${(rec.value || '').replace(/"/g, '&quot;')}" placeholder="Ketik jawaban singkatmu di sini..." class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-sm sm:text-base font-bold text-slate-900" />
+          ${!isExamRunning ? `<button id="btn-check-isian" type="button" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0">Periksa Jawaban</button>` : ''}
+        `;
+        interArea.appendChild(inputWrap);
+
+        const inputEl = document.getElementById(inputId);
+        inputEl.addEventListener('input', (e) => {
+          store.answers[q.id] = { ...(store.answers[q.id] || {}), value: e.target.value };
+          saveState();
+          renderNavigation();
+        });
+
+        if (!isExamRunning) {
+          const checkBtn = document.getElementById('btn-check-isian');
+          const handleCheck = () => {
+            const val = inputEl.value.trim();
+            if (!val) {
+              showToast('Silakan ketik jawabanmu terlebih dahulu!', 'warning');
+              return;
+            }
+            const isCorrect = checkIsianCorrect(q, val);
+            store.answers[q.id] = { value: val, checked: true, isCorrect };
+            saveState();
+            renderApp();
+          };
+          checkBtn.addEventListener('click', handleCheck);
+          inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleCheck();
+          });
+
+          if (rec.checked) {
+            fbArea.classList.remove('hidden');
+            const statusBanner = rec.isCorrect
+              ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                  <div class="font-extrabold text-sm sm:text-base mb-1">✅ Tepat Sekali!</div>
+                  <p class="text-xs sm:text-sm">${q.explanation}</p>
+                </div>`
+              : `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900">
+                  <div class="font-extrabold text-sm sm:text-base mb-1">❌ Belum Tepat</div>
+                  <p class="text-xs sm:text-sm mb-1">Jawabanmu: <strong>${rec.value}</strong></p>
+                  <p class="text-xs sm:text-sm text-emerald-800 font-bold">Jawaban yang benar: ${q.sampleAnswer}</p>
+                  <p class="text-xs text-slate-700 mt-1">${q.explanation}</p>
+                </div>`;
+            fbArea.innerHTML = statusBanner + renderIndicatorAndTheoryBox(q);
+          }
+        }
+
+      } else if (q.type === 'esai') {
+        const textareaId = `esai-input-${q.id}`;
+        interArea.appendChild(buildSymbolToolbar(textareaId));
+
+        const ta = document.createElement('textarea');
+        ta.id = textareaId;
+        ta.rows = 4;
+        ta.value = rec.value || '';
+        ta.placeholder = 'Tuliskan jawaban uraianmu dengan lengkap dan jelas di sini...';
+        ta.className = 'w-full p-4 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-sm sm:text-base text-slate-900 leading-relaxed';
+        ta.addEventListener('input', (e) => {
+          store.answers[q.id] = { ...(store.answers[q.id] || {}), value: e.target.value };
+          saveState();
+          renderNavigation();
+        });
+        interArea.appendChild(ta);
+
+        if (!isExamRunning) {
+          const actionRow = document.createElement('div');
+          actionRow.className = 'flex flex-wrap items-center gap-2.5 pt-1';
+          actionRow.innerHTML = `
+            <button id="btn-eval-ai" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+              <span>✨ Periksa &amp; Nilai dengan AI</span>
+            </button>
+            <button id="btn-self-assess" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs sm:text-sm transition">
+              📋 Penilaian Mandiri (Rubrik)
+            </button>
+          `;
+          interArea.appendChild(actionRow);
+
+          document.getElementById('btn-eval-ai').addEventListener('click', async () => {
+            const val = ta.value.trim();
+            if (!val) {
+              showToast('Tuliskan jawaban esaimu terlebih dahulu!', 'warning');
+              return;
+            }
+            const btn = document.getElementById('btn-eval-ai');
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳ Mendeteksi model &amp; menilai...</span>';
+            try {
+              const evalRes = await evaluateEssayWithAI(q, val);
+              store.answers[q.id] = { ...(store.answers[q.id] || {}), value: val, aiEval: evalRes };
+              saveState();
+              renderApp();
+              showToast(`Penilaian AI selesai! Skor: ${evalRes.score}/100`, 'success');
+            } catch (err) {
+              showToast(err.message, 'error');
+              // Fallback automatically opens Self-Assessment mode
+              store.answers[q.id] = {
+                ...(store.answers[q.id] || {}),
+                value: val,
+                showSelfAssess: true,
+                aiError: err.message
+              };
+              saveState();
+              renderApp();
+            }
+          });
+
+          document.getElementById('btn-self-assess').addEventListener('click', () => {
+            store.answers[q.id] = {
+              ...(store.answers[q.id] || {}),
+              value: ta.value.trim(),
+              showSelfAssess: true
+            };
+            saveState();
+            renderApp();
+          });
+
+          // Render AI Evaluation or Self-Assessment + Indicator & Theory
+          if (rec.aiEval || rec.showSelfAssess) {
+            fbArea.classList.remove('hidden');
+            let evalHtml = '';
+
+            if (rec.aiEval) {
+              const ev = rec.aiEval;
+              evalHtml += `
+                <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-3 animate-fade-up">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-indigo-950 text-sm sm:text-base">✨ Hasil Penilaian Semantik AI</span>
+                    <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-extrabold text-sm">Skor: ${ev.score}/100</span>
+                  </div>
+                  ${ev.correctPoints.length ? `
+                    <div class="text-xs text-emerald-900 bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                      <strong>✅ Poin yang Sudah Tepat:</strong>
+                      <ul class="list-disc pl-4 mt-1 space-y-0.5">${ev.correctPoints.map(p => `<li>${p}</li>`).join('')}</ul>
+                    </div>` : ''}
+                  ${ev.missingPoints.length ? `
+                    <div class="text-xs text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                      <strong>⚠️ Konsep yang Masih Kurang/Terlewat:</strong>
+                      <ul class="list-disc pl-4 mt-1 space-y-0.5">${ev.missingPoints.map(p => `<li>${p}</li>`).join('')}</ul>
+                    </div>` : ''}
+                  <div class="text-xs sm:text-sm text-slate-800 bg-white p-3 rounded-xl border border-slate-200">
+                    <strong>💬 Feedback Guru AI:</strong>
+                    <p class="mt-1 leading-relaxed">${ev.feedback}</p>
+                  </div>
+                  <div class="text-xs text-slate-700 bg-slate-100 p-3 rounded-xl">
+                    <strong>📖 Jawaban Model Referensi:</strong> <em>${q.modelAnswer}</em>
+                  </div>
+                </div>
+              `;
+            }
+
+            if (rec.showSelfAssess) {
+              const checks = Array.isArray(rec.selfChecks) ? rec.selfChecks : q.rubric.map(() => false);
+              const checkedCount = checks.filter(Boolean).length;
+              const manualScore = Math.round((checkedCount / q.rubric.length) * 100);
+
+              evalHtml += `
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3 animate-fade-up">
+                  ${rec.aiError ? `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs"><strong>Catatan API:</strong> ${rec.aiError} — Beralih ke mode penilaian mandiri.</div>` : ''}
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-amber-950 text-sm">📋 Rubrik Penilaian Mandiri (Self-Assessment)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold text-xs">Skor Mandiri: ${manualScore}/100</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm text-slate-800">
+                    <strong>Jawaban Model Referensi:</strong>
+                    <p class="mt-1 italic text-emerald-800 font-semibold">${q.modelAnswer}</p>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="text-xs font-bold text-slate-700">Centang poin konsep kunci yang sudah ada dalam jawabanmu:</div>
+                    ${q.rubric.map((item, rIdx) => `
+                      <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs">
+                        <input type="checkbox" class="self-check-box mt-0.5 w-4 h-4 rounded text-blue-600" data-ridx="${rIdx}" ${checks[rIdx] ? 'checked' : ''} />
+                        <span>${item}</span>
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }
+
+            fbArea.innerHTML = evalHtml + renderIndicatorAndTheoryBox(q);
+
+            // Bind self-assessment checkboxes
+            fbArea.querySelectorAll('.self-check-box').forEach(cb => {
+              cb.addEventListener('change', (e) => {
+                const idx = Number(e.target.dataset.ridx);
+                const updated = Array.isArray(rec.selfChecks) ? [...rec.selfChecks] : q.rubric.map(() => false);
+                updated[idx] = e.target.checked;
+                store.answers[q.id] = { ...(store.answers[q.id] || {}), selfChecks: updated };
+                saveState();
+                renderApp();
+              });
+            });
+          }
+        }
+      }
+
+      // Prev / Next buttons
+      document.getElementById('btn-prev-q').disabled = store.currentIdx === 0;
+      document.getElementById('btn-next-q').disabled = store.currentIdx === questions.length - 1;
+
+      // Render KaTeX formulas if any
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById('question-card'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /*************************************************************************
+     * 6. EXAM MODE TIMER & POST-EXAM RESULTS + BATCH ESSAY EVALUATION
+     *************************************************************************/
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      timerInterval = setInterval(() => {
+        if (state.mode !== 'exam' || !state.exam.started || state.exam.submitted) {
+          stopExamTimer();
+          return;
+        }
+        if (state.exam.timeLeft <= 0) {
+          stopExamTimer();
+          submitExam(true);
+          return;
+        }
+        state.exam.timeLeft -= 1;
+        document.getElementById('exam-timer-text').textContent = formatTime(state.exam.timeLeft);
+        if (state.exam.timeLeft % 5 === 0) saveState();
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function submitExam(autoTimeout = false) {
+      stopExamTimer();
+      state.exam.submitted = true;
+      saveState();
+      if (autoTimeout) {
+        showToast('Waktu ujian 60 menit telah habis! Jawaban dikumpulkan otomatis.', 'warning');
+      } else {
+        showToast('Ujian berhasil dikumpulkan! Menampilkan hasil evaluasi lengkap.', 'success');
+      }
+      renderApp();
+    }
+
+    function renderExamResults() {
+      const container = document.getElementById('exam-result-screen');
+      let pgCorrect = 0, isianCorrect = 0, esaiScoreSum = 0;
+
+      EXAM_QUESTIONS.forEach(q => {
+        const rec = state.exam.answers[q.id] || {};
+        if (q.type === 'pg' && rec.value === q.answer) pgCorrect++;
+        if (q.type === 'isian' && checkIsianCorrect(q, rec.value)) isianCorrect++;
+        if (q.type === 'esai') {
+          if (rec.aiEval && typeof rec.aiEval.score === 'number') {
+            esaiScoreSum += (rec.aiEval.score / 100) * 8;
+          } else if (Array.isArray(rec.selfChecks)) {
+            const c = rec.selfChecks.filter(Boolean).length;
+            esaiScoreSum += (c / q.rubric.length) * 8;
+          }
+        }
+      });
+
+      const totalScore = Math.round(pgCorrect * 2 + isianCorrect * 3 + esaiScoreSum);
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">Hasil Simulasi Ujian ASAS</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Rekapitulasi Nilai &amp; Pembahasan Kisi-Kisi</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Bobot: PG (15 × 2 = 30) • Isian (10 × 3 = 30) • Esai (5 × 8 = 40)</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-center px-6 py-3 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md">
+                <div class="text-[11px] uppercase tracking-wider font-bold text-blue-100">Nilai Akhir</div>
+                <div class="text-3xl font-extrabold">${totalScore}<span class="text-base font-normal">/100</span></div>
+              </div>
+              <button id="btn-retake-exam" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+                Ulangi Simulasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-score summary -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+              <div class="text-xs font-bold text-blue-800">I. Pilihan Ganda</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-1">${pgCorrect} / 15 Benar</div>
+              <div class="text-xs text-slate-600">Poin: ${pgCorrect * 2} / 30</div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+              <div class="text-xs font-bold text-emerald-800">II. Isian Singkat</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-1">${isianCorrect} / 10 Benar</div>
+              <div class="text-xs text-slate-600">Poin: ${isianCorrect * 3} / 30</div>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+              <div class="text-xs font-bold text-indigo-800">III. Uraian / Esai (No. 26–30)</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-1">${Math.round(esaiScoreSum)} / 40 Poin</div>
+              <button id="btn-batch-eval-ai" type="button" class="mt-1.5 px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] transition">
+                ✨ Nilai Semua Esai via AI
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed Review List for All 30 Questions -->
+          <div class="space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900">Rincian Jawaban, Indikator &amp; Evaluasi Esai</h3>
+            ${EXAM_QUESTIONS.map(q => {
+              const rec = state.exam.answers[q.id] || {};
+              if (q.type === 'pg') {
+                const ok = rec.value === q.answer;
+                const userTxt = rec.value !== undefined ? q.options[rec.value] : '<em>Tidak dijawab</em>';
+                return `
+                  <div class="p-4 rounded-2xl border ${ok ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-xs text-slate-800">Soal ${q.id} (PG) • ${q.unit}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${ok ? '✅ Benar (+2)' : '❌ Salah (0)'}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900">${q.prompt}</p>
+                    <div class="text-xs text-slate-700">Jawabanmu: <strong>${userTxt}</strong> | Kunci: <strong class="text-emerald-700">${q.options[q.answer]}</strong></div>
+                    <div class="text-[11px] text-indigo-800 bg-white p-2 rounded-lg border border-slate-200"><strong>Indikator:</strong> ${q.indicator}</div>
+                  </div>
+                `;
+              } else if (q.type === 'isian') {
+                const ok = checkIsianCorrect(q, rec.value);
+                return `
+                  <div class="p-4 rounded-2xl border ${ok ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-xs text-slate-800">Soal ${q.id} (Isian) • ${q.unit}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${ok ? '✅ Benar (+3)' : '❌ Salah (0)'}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900">${q.prompt}</p>
+                    <div class="text-xs text-slate-700">Jawabanmu: <strong>${rec.value || '<em>Kosong</em>'}</strong> | Kunci: <strong class="text-emerald-700">${q.sampleAnswer}</strong></div>
+                    <div class="text-[11px] text-indigo-800 bg-white p-2 rounded-lg border border-slate-200"><strong>Indikator:</strong> ${q.indicator}</div>
+                  </div>
+                `;
+              } else {
+                const checks = Array.isArray(rec.selfChecks) ? rec.selfChecks : q.rubric.map(() => false);
+                const aiScore = rec.aiEval ? rec.aiEval.score : Math.round((checks.filter(Boolean).length / q.rubric.length) * 100);
+                return `
+                  <div class="p-4 rounded-2xl border border-indigo-200 bg-indigo-50/20 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-xs text-indigo-950">Soal ${q.id} (Esai) • ${q.unit}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">Skor Esai: ${aiScore}/100</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900">${q.prompt}</p>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs">
+                      <strong>Jawabanmu:</strong> <p class="mt-1 text-slate-800">${rec.value || '<em>Tidak dijawab</em>'}</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs">
+                      <strong>Jawaban Model Referensi:</strong> <p class="mt-1 italic text-emerald-900">${q.modelAnswer}</p>
+                    </div>
+                    ${rec.aiEval ? `
+                      <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-slate-800">
+                        <strong>✨ Feedback AI:</strong> ${rec.aiEval.feedback}
+                      </div>
+                    ` : `
+                      <div class="space-y-1">
+                        <div class="text-[11px] font-bold text-slate-600">Checklist Penilaian Mandiri (Centang konsep kunci yang tercakup):</div>
+                        ${q.rubric.map((r, rIdx) => `
+                          <label class="flex items-center gap-2 text-xs bg-white p-2 rounded-lg border border-slate-200 cursor-pointer">
+                            <input type="checkbox" class="exam-essay-check" data-qid="${q.id}" data-ridx="${rIdx}" ${checks[rIdx] ? 'checked' : ''} />
+                            <span>${r}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                    `}
+                    <div class="text-[11px] text-indigo-800 bg-white p-2 rounded-lg border border-slate-200"><strong>Indikator:</strong> ${q.indicator}</div>
+                  </div>
+                `;
+              }
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      // Bind retake exam
+      document.getElementById('btn-retake-exam').addEventListener('click', () => {
+        state.exam = { started: false, submitted: false, currentIdx: 0, timeLeft: 60 * 60, answers: {} };
+        saveState();
+        renderApp();
+      });
+
+      // Bind batch AI essay evaluation
+      document.getElementById('btn-batch-eval-ai').addEventListener('click', async () => {
+        const btn = document.getElementById('btn-batch-eval-ai');
+        btn.disabled = true;
+        btn.textContent = '⏳ Menilai 5 esai dengan AI...';
+        try {
+          for (const q of EXAM_QUESTIONS.filter(x => x.type === 'esai')) {
+            const rec = state.exam.answers[q.id] || {};
+            if (rec.value && rec.value.trim()) {
+              const ev = await evaluateEssayWithAI(q, rec.value.trim());
+              state.exam.answers[q.id] = { ...rec, aiEval: ev };
+            } else {
+              state.exam.answers[q.id] = {
+                ...rec,
+                aiEval: { score: 0, correctPoints: [], missingPoints: q.rubric, feedback: 'Soal tidak dijawab.' }
+              };
+            }
+          }
+          saveState();
+          renderExamResults();
+          showToast('Seluruh soal esai ujian berhasil dinilai oleh AI!', 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+          btn.disabled = false;
+          btn.textContent = '✨ Nilai Semua Esai via AI';
+        }
+      });
+
+      // Bind manual checklist in exam results
+      container.querySelectorAll('.exam-essay-check').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const qid = Number(e.target.dataset.qid);
+          const ridx = Number(e.target.dataset.ridx);
+          const qObj = EXAM_QUESTIONS.find(x => x.id === qid);
+          const rec = state.exam.answers[qid] || {};
+          const arr = Array.isArray(rec.selfChecks) ? [...rec.selfChecks] : qObj.rubric.map(() => false);
+          arr[ridx] = e.target.checked;
+          state.exam.answers[qid] = { ...rec, selfChecks: arr };
+          saveState();
+          renderExamResults();
+        });
+      });
+    }
+
+    function renderApp() {
+      const tabPractice = document.getElementById('tab-practice');
+      const tabExam = document.getElementById('tab-exam');
+      const timerBox = document.getElementById('exam-timer-box');
+      const practiceScorePill = document.getElementById('practice-score-pill');
+      const submitExamBtn = document.getElementById('btn-submit-exam');
+
+      const examIntro = document.getElementById('exam-intro-screen');
+      const examResult = document.getElementById('exam-result-screen');
+      const workspace = document.getElementById('quiz-workspace');
+
+      if (state.mode === 'practice') {
+        tabPractice.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-blue-700 shadow-sm';
+        tabExam.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+        practiceScorePill.classList.remove('hidden');
+        submitExamBtn.classList.add('hidden');
+
+        examIntro.classList.add('hidden');
+        examResult.classList.add('hidden');
+        workspace.classList.remove('hidden');
+
+        renderNavigation();
+        renderQuestionCard();
+      } else {
+        tabExam.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm';
+        tabPractice.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+
+        practiceScorePill.classList.add('hidden');
+
+        if (!state.exam.started) {
+          timerBox.classList.add('hidden');
+          timerBox.classList.remove('flex');
+          examIntro.classList.remove('hidden');
+          examResult.classList.add('hidden');
+          workspace.classList.add('hidden');
+        } else if (state.exam.submitted) {
+          timerBox.classList.add('hidden');
+          timerBox.classList.remove('flex');
+          examIntro.classList.add('hidden');
+          workspace.classList.add('hidden');
+          examResult.classList.remove('hidden');
+          renderExamResults();
+        } else {
+          timerBox.classList.remove('hidden');
+          timerBox.classList.add('flex');
+          document.getElementById('exam-timer-text').textContent = formatTime(state.exam.timeLeft);
+          submitExamBtn.classList.remove('hidden');
+
+          examIntro.classList.add('hidden');
+          examResult.classList.add('hidden');
+          workspace.classList.remove('hidden');
+
+          renderNavigation();
+          renderQuestionCard();
+          startExamTimer();
+        }
+      }
+    }
+
+    /*************************************************************************
+     * 7. TUTOR AI PANEL, SETTINGS MODAL, EXPORT BUTTONS & CHART
+     *************************************************************************/
+    function openTutorDrawer() {
+      const questions = getActiveQuestions();
+      const store = getActiveStore();
+      const q = questions[store.currentIdx];
+      document.getElementById('tutor-context-label').textContent = `Membaca konteks Soal No. ${q.id} (${q.unit})`;
+      const drawer = document.getElementById('drawer-tutor');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    async function sendTutorMessage(userQuestion) {
+      const msgBox = document.getElementById('tutor-messages');
+      const questions = getActiveQuestions();
+      const store = getActiveStore();
+      const q = questions[store.currentIdx];
+      const rec = store.answers[q.id] || {};
+      const isExamRunning = state.mode === 'exam' && !state.exam.submitted;
+
+      // Append user bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = 'p-3 rounded-2xl bg-indigo-600 text-white ml-8 shadow-2xs';
+      userBubble.textContent = userQuestion;
+      msgBox.appendChild(userBubble);
+
+      // Append loading bubble
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'p-3.5 rounded-2xl bg-white border border-slate-200 text-slate-700 mr-6 shadow-2xs';
+      aiBubble.innerHTML = '<span class="animate-pulse text-indigo-600 font-semibold">⏳ Tutor AI sedang berpikir...</span>';
+      msgBox.appendChild(aiBubble);
+      msgBox.scrollTop = msgBox.scrollHeight;
+
+      const userAnsDesc = q.type === 'pg'
+        ? (rec.value !== undefined ? q.options[rec.value] : 'Belum dijawab')
+        : (rec.value || 'Belum dijawab');
+
+      const contextSys = `Kamu adalah Tutor AI Bahasa Inggris Kelas 3 SD yang ramah, sabar, dan jelas.
+Konteks Soal Aktif:
+- Unit: ${q.unit}
+- Indikator: ${q.indicator}
+- Pertanyaan: ${q.prompt.replace(/<[^>]*>/g, ' ')}
+- Jawaban Siswa Saat Ini: ${userAnsDesc}
+- Konsep Teori: ${q.theory.replace(/<[^>]*>/g, '')}
+${isExamRunning ? 'PENTING: Siswa sedang dalam MODE SIMULASI UJIAN. Berikan bimbingan konsep saja, JANGAN membocorkan kunci jawaban secara langsung!' : ''}
+Jawab dengan bahasa Indonesia yang hangat, singkat, dan mudah dipahami anak kelas 3 SD.`;
+
+      try {
+        const reply = await callGeminiWithFallback(userQuestion, contextSys, false);
+        aiBubble.innerHTML = reply
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+          .replace(/\n/g, '<br/>');
+      } catch (err) {
+        aiBubble.innerHTML = `<span class="text-rose-600 font-semibold">⚠️ ${err.message}</span>`;
+      }
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    let kisiChartInstance = null;
+    function renderKisiChart() {
+      const ctx = document.getElementById('kisiChart');
+      if (!ctx || !window.Chart) return;
+      if (kisiChartInstance) kisiChartInstance.destroy();
+      kisiChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Unit 1: Hobbies & Likes', 'Unit 2: Meal Times & Food', 'Unit 3: Days of the Week'],
+          datasets: [
+            { label: 'Pilihan Ganda', data: [5, 3, 7], backgroundColor: '#3b82f6', borderRadius: 6 },
+            { label: 'Isian Singkat', data: [4, 3, 3], backgroundColor: '#10b981', borderRadius: 6 },
+            { label: 'Uraian / Esai', data: [2, 1, 2], backgroundColor: '#f59e0b', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 2 } }
+          }
+        }
+      });
+    }
+
+    function initEventListeners() {
+      // Mode Switcher
+      document.getElementById('tab-practice').addEventListener('click', () => {
+        state.mode = 'practice';
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('tab-exam').addEventListener('click', () => {
+        state.mode = 'exam';
+        saveState();
+        renderApp();
+      });
+
+      // Start & Submit Exam
+      document.getElementById('btn-start-exam').addEventListener('click', () => {
+        state.exam.started = true;
+        state.exam.submitted = false;
+        state.exam.timeLeft = 60 * 60;
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('btn-submit-exam').addEventListener('click', () => {
+        submitExam(false);
+      });
+
+      // Prev / Next Question
+      document.getElementById('btn-prev-q').addEventListener('click', () => {
+        const store = getActiveStore();
+        if (store.currentIdx > 0) {
+          store.currentIdx -= 1;
+          saveState();
+          renderApp();
+        }
+      });
+
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        const questions = getActiveQuestions();
+        const store = getActiveStore();
+        if (store.currentIdx < questions.length - 1) {
+          store.currentIdx += 1;
+          saveState();
+          renderApp();
+        }
+      });
+
+      // Copy HTML & Download index.html
+      document.getElementById('btn-copy-html').addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const tempArea = document.createElement('textarea');
+        tempArea.value = fullHtml;
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Seluruh kode index.html berhasil disalin ke clipboard!', 'success');
+        } catch (err) {
+          showToast('Gagal menyalin kode HTML.', 'error');
+        }
+        tempArea.remove();
+      });
+
+      document.getElementById('btn-download-html').addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('File index.html berhasil diunduh!', 'success');
+      });
+
+      // Settings Modal (Gemini API Key)
+      const modalSettings = document.getElementById('modal-settings');
+      const inputApi = document.getElementById('input-api-key');
+      const testResultBox = document.getElementById('api-test-result');
+
+      document.getElementById('btn-settings').addEventListener('click', () => {
+        inputApi.value = getApiKey();
+        testResultBox.classList.add('hidden');
+        modalSettings.classList.remove('hidden');
+        modalSettings.classList.add('flex');
+      });
+
+      document.getElementById('close-settings').addEventListener('click', () => {
+        modalSettings.classList.add('hidden');
+        modalSettings.classList.remove('flex');
+      });
+
+      document.getElementById('toggle-api-visibility').addEventListener('click', (e) => {
+        if (inputApi.type === 'password') {
+          inputApi.type = 'text';
+          e.target.textContent = 'Sembunyikan';
+        } else {
+          inputApi.type = 'password';
+          e.target.textContent = 'Lihat';
+        }
+      });
+
+      document.getElementById('btn-save-api').addEventListener('click', () => {
+        const cleanKey = inputApi.value.trim();
+        localStorage.setItem(API_KEY_STORAGE, cleanKey);
+        cachedActiveModel = null;
+        updateApiStatusIndicator();
+        modalSettings.classList.add('hidden');
+        modalSettings.classList.remove('flex');
+        showToast(cleanKey ? 'Gemini API Key berhasil disimpan!' : 'API Key dikosongkan.', 'success');
+      });
+
+      document.getElementById('btn-clear-api').addEventListener('click', () => {
+        inputApi.value = '';
+        localStorage.removeItem(API_KEY_STORAGE);
+        cachedActiveModel = null;
+        updateApiStatusIndicator();
+        testResultBox.classList.add('hidden');
+        showToast('Gemini API Key telah dihapus.', 'info');
+      });
+
+      document.getElementById('btn-test-api').addEventListener('click', async () => {
+        const cleanKey = inputApi.value.trim();
+        testResultBox.classList.remove('hidden');
+        testResultBox.className = 'p-3 rounded-xl text-xs border bg-blue-50 border-blue-200 text-blue-800';
+        testResultBox.textContent = '⏳ Menghubungi Google Gemini API & mendeteksi model aktif...';
+
+        try {
+          const candidates = await discoverActiveModel(cleanKey);
+          localStorage.setItem(API_KEY_STORAGE, cleanKey);
+          updateApiStatusIndicator();
+          testResultBox.className = 'p-3 rounded-xl text-xs border bg-emerald-50 border-emerald-200 text-emerald-900';
+          testResultBox.innerHTML = `✅ <strong>Koneksi Berhasil!</strong><br/>Model aktif terdeteksi: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded">${candidates[0]}</code><br/><span class="text-[11px] text-emerald-700">Cadangan fallback: ${candidates.slice(1, 3).join(', ') || 'Tersedia'}</span>`;
+        } catch (err) {
+          testResultBox.className = 'p-3 rounded-xl text-xs border bg-rose-50 border-rose-200 text-rose-800';
+          testResultBox.textContent = `❌ ${err.message}`;
+        }
+      });
+
+      // Reset Progress Modal
+      const modalReset = document.getElementById('modal-reset');
+      document.getElementById('btn-reset-modal').addEventListener('click', () => {
+        modalReset.classList.remove('hidden');
+        modalReset.classList.add('flex');
+      });
+
+      document.getElementById('cancel-reset').addEventListener('click', () => {
+        modalReset.classList.add('hidden');
+        modalReset.classList.remove('flex');
+      });
+
+      document.getElementById('confirm-reset-current').addEventListener('click', () => {
+        if (state.mode === 'practice') {
+          state.practice = { currentIdx: 0, answers: {} };
+        } else {
+          stopExamTimer();
+          state.exam = { started: false, submitted: false, currentIdx: 0, timeLeft: 60 * 60, answers: {} };
+        }
+        saveState();
+        modalReset.classList.add('hidden');
+        modalReset.classList.remove('flex');
+        renderApp();
+        showToast('Progres mode aktif berhasil direset.', 'info');
+      });
+
+      document.getElementById('confirm-reset-all').addEventListener('click', () => {
+        stopExamTimer();
+        state = {
+          mode: 'practice',
+          practice: { currentIdx: 0, answers: {} },
+          exam: { started: false, submitted: false, currentIdx: 0, timeLeft: 60 * 60, answers: {} }
+        };
+        saveState();
+        modalReset.classList.add('hidden');
+        modalReset.classList.remove('flex');
+        renderApp();
+        showToast('Seluruh progres belajar berhasil direset.', 'info');
+      });
+
+      // Ringkasan Materi Modal
+      const modalMateri = document.getElementById('modal-materi');
+      document.getElementById('btn-materi-modal').addEventListener('click', () => {
+        modalMateri.classList.remove('hidden');
+        modalMateri.classList.add('flex');
+        setTimeout(renderKisiChart, 50);
+      });
+
+      document.getElementById('close-materi').addEventListener('click', () => {
+        modalMateri.classList.add('hidden');
+        modalMateri.classList.remove('flex');
+      });
+
+      // Tutor AI Drawer
+      document.getElementById('btn-open-tutor').addEventListener('click', openTutorDrawer);
+      document.getElementById('btn-ask-tutor-inline').addEventListener('click', openTutorDrawer);
+      document.getElementById('close-tutor').addEventListener('click', () => {
+        const drawer = document.getElementById('drawer-tutor');
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      });
+
+      document.querySelectorAll('.tutor-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sendTutorMessage(btn.dataset.prompt);
+        });
+      });
+
+      document.getElementById('tutor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('tutor-input');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = '';
+        sendTutorMessage(txt);
+      });
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initEventListeners();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
